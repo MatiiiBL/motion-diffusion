@@ -1,0 +1,107 @@
+"""Generate motions from a checkpoint and evaluate / export them.
+
+    python -m motiondiff.sample --ckpt runs/main/last.pt --eval          # metrics vs held-out subjects
+    python -m motiondiff.sample --ckpt runs/main/last.pt --export web/motions.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from . import metrics
+from .dataset import load_npz, subject_split
+from .diffusion import Diffusion
+from .representation import from_features
+from .train import build, pick_device
+
+
+def load_model(ckpt_path: str, dev: torch.device, use_ema: bool = True):
+    ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    data = load_npz(ck["data"])
+    model = build(ck["cfg"], data)
+    if use_ema:
+        sd = {k.removeprefix("module."): v for k, v in ck["ema"].items() if k.startswith("module.")}
+    else:
+        sd = ck["model"]
+    model.load_state_dict(sd)
+    return model.to(dev).eval(), ck, data
+
+
+@torch.no_grad()
+def generate(model, ck, labels, n_frames, dev, guidance=2.5, ddim_steps=50, seed=0, batch=64):
+    diff = Diffusion()
+    g = torch.Generator().manual_seed(seed)
+    feat_dim = ck["mean"].numel()
+    out = []
+    for i in range(0, len(labels), batch):
+        y = torch.as_tensor(labels[i:i + batch], device=dev)
+        x = diff.sample(model, y, (len(y), n_frames, feat_dim), guidance, ddim_steps, g)
+        x = x.cpu() * ck["std"] + ck["mean"]
+        out.append(from_features(x).numpy())
+    return np.concatenate(out)
+
+
+def evaluate(model, ck, data, dev, n_samples=256, **kw):
+    """Generate with the held-out label distribution and compare to held-out motions."""
+    _, te = subject_split(data["subjects"])
+    real = data["motions"][te]
+    rng = np.random.default_rng(0)
+    labels = data["labels"][te][rng.choice(len(te), min(n_samples, len(te)), replace=False)]
+    names = [str(n) for n in data["joint_names"]]
+    foot = [names.index(n) for n in ("lfoot", "ltoes", "rfoot", "rtoes")]
+    parents = data["parents"].tolist()
+    fps = int(data["fps"])
+    gen = generate(model, ck, labels, real.shape[1], dev, **kw)
+    res = {"generated": metrics.evaluate(gen, real, fps, foot, parents),
+           "real_test": {k: v for k, v in metrics.evaluate(real, real, fps, foot, parents).items()}}
+    # train-vs-test FID is the "best achievable" reference for this feature space
+    tr, _ = subject_split(data["subjects"])
+    res["real_train_vs_test_fid"] = metrics.evaluate(data["motions"][tr], real, fps, foot, parents)["fid"]
+    return res
+
+
+def export(gen, labels, data, path, fps):
+    actions = [str(a) for a in data["actions"]]
+    js = {"fps": fps, "joint_names": [str(n) for n in data["joint_names"]],
+          "parents": data["parents"].tolist(),
+          "motions": [{"action": actions[l], "frames": np.round(m, 3).tolist()} for m, l in zip(gen, labels)]}
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(js, separators=(",", ":")))
+    print(f"wrote {len(gen)} motions -> {path}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--guidance", type=float, default=2.5)
+    ap.add_argument("--ddim-steps", type=int, default=50)
+    ap.add_argument("--eval", action="store_true")
+    ap.add_argument("--n-samples", type=int, default=256)
+    ap.add_argument("--export")
+    ap.add_argument("--export-per-class", type=int, default=3)
+    ap.add_argument("--frames", type=int, default=0, help="0 = training window length")
+    ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args(argv)
+    dev = pick_device(a.device)
+    model, ck, data = load_model(a.ckpt, dev)
+    kw = dict(guidance=a.guidance, ddim_steps=a.ddim_steps, seed=a.seed)
+    if a.eval:
+        res = evaluate(model, ck, data, dev, a.n_samples, **kw)
+        res["step"] = ck["step"]
+        print(json.dumps(res, indent=2))
+        out = Path(a.ckpt).parent / f"eval_step{ck['step']}.json"
+        out.write_text(json.dumps(res, indent=2))
+    if a.export:
+        labels = np.repeat(np.arange(len(data["actions"])), a.export_per_class)
+        n = a.frames or data["motions"].shape[1]
+        gen = generate(model, ck, labels, n, dev, **kw)
+        export(gen, labels, data, a.export, int(data["fps"]))
+
+
+if __name__ == "__main__":
+    main()

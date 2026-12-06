@@ -22,8 +22,9 @@ def motion_features(pos: np.ndarray, fps: int) -> np.ndarray:
     vel = np.diff(pos, axis=1) * fps
     speed = np.linalg.norm(vel, axis=-1)  # N, T-1, J
     root_v = np.linalg.norm(vel[:, :, 0, [0, 2]], axis=-1)
+    spread = np.linalg.norm(rel.std(1), axis=-1)  # N, J: how much each joint moves vs root
     return np.concatenate([
-        rel.mean(1).reshape(len(pos), -1), rel.std(1).reshape(len(pos), -1),
+        rel[..., 1].mean(1), spread,
         speed.mean(1), speed.std(1),
         pos[:, :, 0, 1].mean(1, keepdims=True), pos[:, :, 0, 1].std(1, keepdims=True),
         root_v.mean(1, keepdims=True),
@@ -32,9 +33,9 @@ def motion_features(pos: np.ndarray, fps: int) -> np.ndarray:
 
 def frechet(a: np.ndarray, b: np.ndarray) -> float:
     mu1, mu2 = a.mean(0), b.mean(0)
-    s1, s2 = np.cov(a, rowvar=False), np.cov(b, rowvar=False)
-    covmean, _ = linalg.sqrtm(s1 @ s2, disp=False)
-    covmean = covmean.real
+    eye = np.eye(a.shape[1]) * 1e-6
+    s1, s2 = np.cov(a, rowvar=False) + eye, np.cov(b, rowvar=False) + eye
+    covmean = np.real(linalg.sqrtm(s1 @ s2))
     return float(((mu1 - mu2) ** 2).sum() + np.trace(s1 + s2 - 2 * covmean))
 
 
