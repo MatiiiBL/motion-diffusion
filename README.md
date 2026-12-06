@@ -112,7 +112,7 @@ python -m motiondiff.sample --ckpt runs/smoke/last.pt --export web/motions_smoke
 
 ### Full overnight run
 
-**Scheduled for Mon 2026-12-08 22:00, stopping by Tue 07:30.** A launchd
+**Scheduled for Wed 2026-12-09 22:00, stopping by Thu 2026-12-10 07:30.** A launchd
 LaunchAgent (`scripts/launchd/com.matias.motion-diffusion-overnight.plist`,
 installed in `~/Library/LaunchAgents/`) starts it. launchd keeps the job
 across reboots once you log in. If the Mac is asleep at 22:00, the job
@@ -121,7 +121,7 @@ starts when it wakes.
 ```bash
 scripts/overnight_train.sh status                                         # armed? running? last log lines
 launchctl bootout gui/$(id -u)/com.matias.motion-diffusion-overnight      # disarm
-STOP_BY="2026-12-10 07:30" scripts/overnight_train.sh                     # manual run / resume
+STOP_BY="2026-12-11 07:30" scripts/overnight_train.sh                     # manual run / resume
 ```
 
 The script runs under `caffeinate -i` and `nice -n 10`, and is safe to re-run.
@@ -130,7 +130,7 @@ Data prep skips files that are already downloaded, and training resumes from
 minutes, then checkpoints and exits, leaving time for evaluation and export.
 If another heavy ML job is running (for example a vla-atlas sweep), the
 script waits in 10-minute steps. It gives up for the night if less than 2 h
-would be left. The calendar entry repeats every year, but `ONLY_ON=2026-12-08`
+would be left. The calendar entry repeats every year, but `ONLY_ON=2026-12-09`
 turns any other date into a no-op. Everything is logged to
 `runs/main/overnight.log`, and results go to `runs/main/eval_step*.json` and
 `runs/main/motions.json`.

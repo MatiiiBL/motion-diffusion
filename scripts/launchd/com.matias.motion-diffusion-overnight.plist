@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- One-shot overnight training: Mon 2026-12-08 22:00, stop by Tue 07:30.
+<!-- One-shot overnight training: Wed 2026-12-09 22:00, stop by Thu 2026-12-10 07:30.
      Install:   cp scripts/launchd/com.matias.motion-diffusion-overnight.plist ~/Library/LaunchAgents/
                 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.matias.motion-diffusion-overnight.plist
      Disarm:    launchctl bootout gui/$(id -u)/com.matias.motion-diffusion-overnight
@@ -14,14 +14,14 @@
   <key>WorkingDirectory</key><string>/Users/matias/orca/workspaces/motion-diffusion/motion-diffusion-mvp</string>
   <key>EnvironmentVariables</key>
   <dict>
-    <key>ONLY_ON</key><string>2026-12-08</string>
-    <key>STOP_BY</key><string>2026-12-09 07:30</string>
+    <key>ONLY_ON</key><string>2026-12-09</string>
+    <key>STOP_BY</key><string>2026-12-10 07:30</string>
     <key>RUN</key><string>main</string>
     <key>PATH</key><string>/usr/bin:/bin:/usr/sbin:/sbin</string>
   </dict>
   <key>StartCalendarInterval</key>
   <dict>
-    <key>Month</key><integer>12</integer><key>Day</key><integer>8</integer>
+    <key>Month</key><integer>12</integer><key>Day</key><integer>9</integer>
     <key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer>
   </dict>
   <key>Nice</key><integer>10</integer>

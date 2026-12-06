@@ -4,7 +4,7 @@
 #   scripts/overnight_train.sh                 run now (foreground), stop by $STOP_BY
 #   scripts/overnight_train.sh status          last log lines, whether a run is alive
 #
-# Armed for Mon 2026-12-08 22:00 by the LaunchAgent in scripts/launchd/ (see README).
+# Armed for Wed 2026-12-09 22:00 (stop by Thu 07:30) by the LaunchAgent in scripts/launchd/ (see README).
 # Everything runs under `caffeinate -i` (no idle sleep) and `nice -n 10`. Safe to re-run:
 # prep skips downloaded files, training resumes from runs/$RUN/last.pt, and the time budget
 # derived from STOP_BY makes training checkpoint and exit before the deadline.
