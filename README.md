@@ -131,7 +131,7 @@ Total: about **4.5 h**, which fits inside one night.
 
 ```bash
 cp runs/main/motions.json web/motions.json
-python -m http.server -d web 8000               # open http://localhost:8000
+python -m http.server -d web 8123               # open http://localhost:8123
 ```
 
 Generated clips are drawn with blue bones and held-out real clips with green
