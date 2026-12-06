@@ -64,11 +64,26 @@ def evaluate(model, ck, data, dev, n_samples=256, **kw):
     return res
 
 
-def export(gen, labels, data, path, fps):
+def real_examples(data, per_class: int, seed: int = 0):
+    """Held-out ground-truth windows, for side-by-side comparison in the viewer."""
+    _, te = subject_split(data["subjects"])
+    rng = np.random.default_rng(seed)
+    pos, labs = [], []
+    for c in range(len(data["actions"])):
+        idx = te[data["labels"][te] == c]
+        for i in rng.permutation(idx)[:per_class]:
+            pos.append(data["motions"][i]); labs.append(c)
+    return pos, labs
+
+
+def export(gen, labels, data, path, fps, real=((), ())):
     actions = [str(a) for a in data["actions"]]
+    items = [{"action": actions[l], "source": "generated", "frames": np.round(m, 3).tolist()}
+             for m, l in zip(gen, labels)]
+    items += [{"action": actions[l], "source": "real (held-out)", "frames": np.round(m, 3).tolist()}
+              for m, l in zip(*real)]
     js = {"fps": fps, "joint_names": [str(n) for n in data["joint_names"]],
-          "parents": data["parents"].tolist(),
-          "motions": [{"action": actions[l], "frames": np.round(m, 3).tolist()} for m, l in zip(gen, labels)]}
+          "parents": data["parents"].tolist(), "motions": items}
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(js, separators=(",", ":")))
     print(f"wrote {len(gen)} motions -> {path}")
@@ -84,6 +99,7 @@ def main(argv=None):
     ap.add_argument("--n-samples", type=int, default=256)
     ap.add_argument("--export")
     ap.add_argument("--export-per-class", type=int, default=3)
+    ap.add_argument("--real-per-class", type=int, default=1)
     ap.add_argument("--frames", type=int, default=0, help="0 = training window length")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
@@ -100,7 +116,8 @@ def main(argv=None):
         labels = np.repeat(np.arange(len(data["actions"])), a.export_per_class)
         n = a.frames or data["motions"].shape[1]
         gen = generate(model, ck, labels, n, dev, **kw)
-        export(gen, labels, data, a.export, int(data["fps"]))
+        export(gen, labels, data, a.export, int(data["fps"]),
+               real_examples(data, a.real_per_class, a.seed))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Diffusion Viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111418; color: #e6e6e6; font: 14px system-ui, sans-serif; overflow: hidden; }
+  #ui { position: absolute; top: 12px; left: 12px; background: rgba(20,24,30,.88); padding: 12px 14px; border-radius: 8px; max-width: 320px; }
+  #ui h1 { font-size: 15px; margin: 0 0 8px; }
+  #ui label { display: block; margin-top: 8px; color: #aab; font-size: 12px; }
+  select, button, input[type=range] { width: 100%; margin-top: 3px; }
+  select, button { background: #222831; color: #eee; border: 1px solid #3a4250; border-radius: 4px; padding: 4px; }
+  #info { margin-top: 8px; font-size: 12px; color: #9aa; }
+  .row { display: flex; gap: 6px; } .row button { flex: 1; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="ui">
+  <h1>Action-conditioned motion diffusion</h1>
+  <label>Motion file <select id="file"></select></label>
+  <label>Clip <select id="clip"></select></label>
+  <div class="row" style="margin-top:8px"><button id="play">Pause</button><button id="prev">◀</button><button id="next">▶</button></div>
+  <label>Speed <input id="speed" type="range" min="0.1" max="2" step="0.1" value="1"></label>
+  <label>Frame <input id="scrub" type="range" min="0" max="0" value="0"></label>
+  <label><input id="trail" type="checkbox" checked style="width:auto"> root trail</label>
+  <div id="info"></div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// Files listed here must exist next to index.html (see README: "Exporting motions").
+const FILES = ["motions.json", "motions_smoke.json"];
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111418);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.05, 100);
+camera.position.set(3.5, 2.2, 4.5);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.9, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 2.0));
+const grid = new THREE.GridHelper(20, 40, 0x445566, 0x222a33);
+scene.add(grid);
+
+const jointMat = new THREE.MeshStandardMaterial({ color: 0xffb347 });
+const boneMat = new THREE.LineBasicMaterial({ color: 0x7fd3ff });
+const realBoneMat = new THREE.LineBasicMaterial({ color: 0x9be89b });
+let data = null, clip = null, joints = [], bones = null, trail = null;
+let frame = 0, playing = true, last = performance.now();
+const $ = (id) => document.getElementById(id);
+
+function clearSkeleton() {
+  joints.forEach((j) => scene.remove(j)); joints = [];
+  if (bones) scene.remove(bones); if (trail) scene.remove(trail);
+}
+
+function buildClip(i) {
+  clearSkeleton();
+  clip = data.motions[i];
+  const J = data.parents.length;
+  const geo = new THREE.SphereGeometry(0.025, 10, 8);
+  for (let j = 0; j < J; j++) { const m = new THREE.Mesh(geo, jointMat); scene.add(m); joints.push(m); }
+  const segs = data.parents.filter((p) => p >= 0).length;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(segs * 6), 3));
+  bones = new THREE.LineSegments(g, clip.source === "generated" ? boneMat : realBoneMat);
+  scene.add(bones);
+  const tg = new THREE.BufferGeometry().setFromPoints(clip.frames.map((f) => new THREE.Vector3(f[0][0], 0.002, f[0][2])));
+  trail = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: 0xff6688 }));
+  trail.visible = $("trail").checked;
+  scene.add(trail);
+  frame = 0;
+  $("scrub").max = clip.frames.length - 1;
+  $("info").textContent = `${clip.action} · ${clip.source} · ${clip.frames.length} frames @ ${data.fps} fps`;
+}
+
+function pose(f) {
+  const P = clip.frames[Math.floor(f)];
+  P.forEach((p, j) => joints[j].position.set(p[0], p[1], p[2]));
+  const arr = bones.geometry.attributes.position.array; let k = 0;
+  data.parents.forEach((par, j) => { if (par < 0) return; arr.set(P[j], k); arr.set(P[par], k + 3); k += 6; });
+  bones.geometry.attributes.position.needsUpdate = true;
+  $("scrub").value = Math.floor(f);
+}
+
+async function loadFile(name) {
+  const res = await fetch(name);
+  if (!res.ok) { $("info").textContent = `could not load ${name}`; return; }
+  data = await res.json();
+  $("clip").innerHTML = data.motions.map((m, i) => `<option value="${i}">${i}: ${m.action} (${m.source || "generated"})</option>`).join("");
+  buildClip(0);
+}
+
+async function init() {
+  const avail = [];
+  for (const f of FILES) { try { if ((await fetch(f, { method: "HEAD" })).ok) avail.push(f); } catch {} }
+  $("file").innerHTML = avail.map((f) => `<option>${f}</option>`).join("");
+  if (avail.length) loadFile(avail[0]); else $("info").textContent = "no motion files found";
+}
+
+$("file").onchange = (e) => loadFile(e.target.value);
+$("clip").onchange = (e) => buildClip(+e.target.value);
+$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; };
+$("prev").onclick = () => { const s = $("clip"); s.value = Math.max(0, +s.value - 1); buildClip(+s.value); };
+$("next").onclick = () => { const s = $("clip"); s.value = Math.min(data.motions.length - 1, +s.value + 1); buildClip(+s.value); };
+$("scrub").oninput = (e) => { frame = +e.target.value; playing = false; $("play").textContent = "Play"; };
+$("trail").onchange = (e) => { if (trail) trail.visible = e.target.checked; };
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
+});
+
+renderer.setAnimationLoop((now) => {
+  const dt = (now - last) / 1000; last = now;
+  if (clip) {
+    if (playing) frame = (frame + dt * data.fps * +$("speed").value) % clip.frames.length;
+    pose(frame);
+    const r = clip.frames[Math.floor(frame)][0];
+    controls.target.lerp(new THREE.Vector3(r[0], 0.9, r[2]), 0.05);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+init();
+</script>
+</body>
+</html>
