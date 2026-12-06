@@ -112,20 +112,36 @@ python -m motiondiff.sample --ckpt runs/smoke/last.pt --export web/motions_smoke
 
 ### Full overnight run
 
+**Scheduled for Mon 2026-12-08 22:00, stopping by Tue 07:30.** A launchd
+LaunchAgent (`scripts/launchd/com.matias.motion-diffusion-overnight.plist`,
+installed in `~/Library/LaunchAgents/`) starts it. launchd keeps the job
+across reboots once you log in. If the Mac is asleep at 22:00, the job
+starts when it wakes.
+
 ```bash
-caffeinate -i scripts/overnight_train.sh        # HOURS=7 STEPS=150000 by default
+scripts/overnight_train.sh status                                         # armed? running? last log lines
+launchctl bootout gui/$(id -u)/com.matias.motion-diffusion-overnight      # disarm
+STOP_BY="2026-12-10 07:30" scripts/overnight_train.sh                     # manual run / resume
 ```
 
-The script is idempotent. Data prep skips files that are already downloaded,
-training resumes from `runs/main/last.pt`, and `--max-minutes` makes the run
-stop cleanly before the time budget runs out. It finishes by writing the eval
-JSON and `runs/main/motions.json`.
+The script runs under `caffeinate -i` and `nice -n 10`, and is safe to re-run.
+Data prep skips files that are already downloaded, and training resumes from
+`runs/main/last.pt`. Training gets a time budget of `STOP_BY` minus 25
+minutes, then checkpoints and exits, leaving time for evaluation and export.
+If another heavy ML job is running (for example a vla-atlas sweep), the
+script waits in 10-minute steps. It gives up for the night if less than 2 h
+would be left. The calendar entry repeats every year, but `ONLY_ON=2026-12-08`
+turns any other date into a no-op. Everything is logged to
+`runs/main/overnight.log`, and results go to `runs/main/eval_step*.json` and
+`runs/main/motions.json`.
 
 **Estimated time on an M4.** The smoke benchmark ran at about 11 it/s at
 batch 64 under `nice -n 19` while the Mac was in use. That puts 150k steps
 at about **3.5–4 h**. Add about **40 min** for the first run's download of
 roughly 500 trials from the CMU server, which is rate-limited to be polite.
-Total: about **4.5 h**, which fits inside one night.
+Total: about **4.5 h**, well within the 9.5 h window. The default 150k steps
+finishes the cosine schedule early; to use the rest of the night, raise
+`STEPS` in the plist.
 
 ### Viewer
 
@@ -137,8 +153,8 @@ python -m http.server -d web 8123               # open http://localhost:8123
 Generated clips are drawn with blue bones and held-out real clips with green
 bones; the root trajectory is shown in pink. To publish, enable GitHub Pages with
 source "GitHub Actions" and run the **Deploy viewer to Pages** workflow
-(manual trigger only). `web/motions_smoke.json` comes from the 100-step smoke
-model and is only there to show the viewer working.
+(manual trigger only). The viewer also lists `web/motions_smoke.json` if you
+generate one locally (see Quick start). That file is git-ignored.
 
 ## Layout
 
