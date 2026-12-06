@@ -1,0 +1,2436 @@
+subject,trial,description,fps,has_amc
+1,1,"playground - forward jumps, turn around",120,True
+1,2,playground - climb,120,True
+1,3,"playground - climb, hang, swing",120,True
+1,4,playground - climb,120,True
+1,5,"playground - climb, go under",120,True
+1,6,"playground - climb, sit, dangle legs, descend",120,True
+1,7,"playground - climb, sit, dangle legs, jump down",120,True
+1,8,"playground - climb, sit, dangle legs, rock back, lower self to ground",120,True
+1,9,"playground - climb, hang, hold self up with arms straight, swing, drop, sit, dangle legs, go under",120,True
+1,10,"playground - climb, swing, lean back, drop",120,True
+1,11,"playground - climb, hang, lean over, jump down",120,True
+1,12,"playground - climb, pull up, dangle, sit, lower self to ground",120,True
+1,13,"playground - climb, go under, jump down",120,True
+1,14,"playground - climb, jump down, dangle, legs push off against",120,True
+2,1,walk,120,True
+2,2,walk,120,True
+2,3,run/jog,120,True
+2,4,"jump, balance",120,True
+2,5,punch/strike,120,True
+2,6,"bend over, scoop up, rise, lift arm",120,True
+2,7,swordplay,120,True
+2,8,swordplay,120,True
+2,9,swordplay,120,True
+2,10,wash self,120,True
+3,1,walk on uneven terrain,120,True
+3,2,walk on uneven terrain,120,True
+3,3,walk on uneven terrain,120,True
+3,4,walk on uneven terrain,120,True
+5,1,walk,120,True
+5,2,"dance - expressive arms, pirouette",120,True
+5,3,"dance - sideways arabesque, turn step, folding arms",120,True
+5,4,"dance - sideways arabesque, folding arms, bending back",120,True
+5,5,"dance - quasi-cou-de-pied, raised leg above hip-height, jete en tourant",120,True
+5,6,"dance - cartwheel-like start, pirouettes, jete",120,True
+5,7,"dance - small jetes, attitude/arabesque, shifted-axis pirouette, turn",120,True
+5,8,"dance - rond de jambe in the air, jete, turn",120,True
+5,9,"dance - glissade devant, glissade derriere, attitude/arabesque",120,True
+5,10,"dance - glissade devant, glissade derriere, attitude/arabesque",120,True
+5,11,"dance - sideways steps, pirouette",120,True
+5,12,"dance - arms held high, pointe tendue a terre, upper body rotation",120,True
+5,13,"dance - small jetes, pirouette",120,True
+5,14,"dance - retire derriere, attitude/arabesque",120,True
+5,15,"dance - retire derriere, attitude/arabesque",120,True
+5,16,"dance - coupe dessous, jete en tourant",120,True
+5,17,"dance - coupe dessous, grand jete en tourant",120,True
+5,18,"dance - attitude/arabesque, jete en tourant, bending back",120,True
+5,19,"dance - attitude/arabesque, jete en tourant, bending back",120,True
+5,20,"dance - attitude/arabesque, jete en tourant, bending back",120,True
+6,1,walk,120,True
+6,2,basketball - forward dribble,120,True
+6,3,basketball - forward dribble,120,True
+6,4,basketball - forward dribble,120,True
+6,5,basketball - forward dribble,120,True
+6,6,basketball - backward dribble,120,True
+6,7,basketball - backward dribble,120,True
+6,8,basketball - sideways dribble,120,True
+6,9,basketball - sideways dribble,120,True
+6,10,"basketball - forward dribble, 90-degree left turns",120,True
+6,11,"basketball - forward dribble, 90-degree right turns",120,True
+6,12,"basketball - forward dribble, 90-degree right turns, crossover dribble",120,True
+6,13,"basketball - low, fast free style dribble, dribble through legs",120,True
+6,14,"basketball - crossover dribble, shoot",120,True
+6,15,"basketball - dribble, shoot",120,True
+7,1,walk,120,True
+7,2,walk,120,True
+7,3,walk,120,True
+7,4,slow walk,120,True
+7,5,slow walk,120,True
+7,6,walk,120,True
+7,7,walk,120,True
+7,8,walk,120,True
+7,9,walk,120,True
+7,10,walk,120,True
+7,11,walk,120,True
+7,12,brisk walk,120,True
+8,1,walk,120,True
+8,2,walk,120,True
+8,3,walk,120,True
+8,4,slow walk,120,True
+8,5,walk/stride,120,True
+8,6,walk,120,True
+8,7,"walk, exaggerated stride",120,True
+8,8,walk,120,True
+8,9,walk,120,True
+8,10,walk,120,True
+8,11,slow walk/stride,120,True
+9,1,run,120,True
+9,2,run,120,True
+9,3,run,120,True
+9,4,run,120,True
+9,5,run,120,True
+9,6,run,120,True
+9,7,run,120,True
+9,8,run,120,True
+9,9,run,120,True
+9,10,run,120,True
+9,11,run,120,True
+9,12,"navigate - walk forward, backward, sideways",120,True
+10,1,soccer - kick ball,120,True
+10,2,soccer - kick ball,120,True
+10,3,soccer - kick ball,120,True
+10,4,walk,120,True
+10,5,soccer - kick ball,120,True
+10,6,soccer - kick ball,120,True
+11,1,soccer - kick ball,120,True
+12,1,walk,120,True
+12,2,walk,120,True
+12,3,walk,120,True
+12,4,tai chi,120,True
+13,1,"sit on high stool, stand up",120,True
+13,2,"sit on high stool, stand up",120,True
+13,3,"sit on high stool, stand up",120,True
+13,4,"sit on stepstool, chin in hand",120,True
+13,5,"sit on stepstool, hands against chin, fidget, stand up",120,True
+13,6,"sit on stepstool, hands against chin, elbow out, stand up",120,True
+13,7,"unscrew bottlecap, drink soda",120,True
+13,8,"unscrew bottlecap, drink soda, screw on bottlecap",120,True
+13,9,drink soda,120,True
+13,10,"jump up to grab, reach for, tiptoe",120,True
+13,11,forward jump,120,True
+13,12,"jump up to grab, reach for, tiptoe",120,True
+13,13,forward jump,120,True
+13,14,laugh,120,True
+13,15,laugh,120,True
+13,16,laugh,120,True
+13,17,boxing,120,True
+13,18,boxing,120,True
+13,19,forward jump,120,True
+13,20,wash windows,120,True
+13,21,wash windows,120,True
+13,22,wash windows,120,True
+13,23,sweep floor,120,True
+13,24,sweep floor,120,True
+13,25,sweep floor,120,True
+13,26,"direct traffic, wave",120,True
+13,27,"direct traffic, wave, point",120,True
+13,28,"direct traffic, wave, point",120,True
+13,29,"jumping jacks, side twists, bend over, squats",120,True
+13,30,"jumping jacks, side twists, squats, jog",120,True
+13,31,"jumping jacks, side twists, bend over, jog",120,True
+13,32,forward jump,120,True
+13,33,climb ladder,120,True
+13,34,climb ladder,120,True
+13,35,climb 3 steps,120,True
+13,36,climb 3 steps,120,True
+13,37,climb 3 steps,120,True
+13,38,climb 3 steps,120,True
+13,39,jump,120,True
+13,40,jump,120,True
+13,41,jump,120,True
+13,42,jump,120,True
+14,1,boxing,120,True
+14,2,boxing,120,True
+14,3,boxing,120,True
+14,4,"drink soda, screw on bottlecap",120,True
+14,5,"unscrew bottlecap, drink soda",120,True
+14,6,"jumping jacks, jog, squats, side twists, stretches",120,True
+14,7,"jump up to grab, reach for, tiptoe",120,True
+14,8,"jump up to grab, reach for, tiptoe",120,True
+14,9,"jump up to grab, reach for, tiptoe",120,True
+14,10,wash windows,120,True
+14,11,wash windows,120,True
+14,12,wash windows,120,True
+14,13,mop floor,120,True
+14,14,"jumping jacks, jog, squats, side twists, stretches",120,True
+14,15,mop floor,120,True
+14,16,sweep floor,120,True
+14,17,laugh,120,True
+14,18,laugh,120,True
+14,19,laugh,120,True
+14,20,"jumping jacks, side twists, reach up, bend over",120,True
+14,21,climb 3 steps,120,True
+14,22,climb 3 steps,120,True
+14,23,climb 3 steps,120,True
+14,24,"direct traffic, wave, point",120,True
+14,25,"direct traffic, wave, point",120,True
+14,26,"direct traffic, wave, point",120,True
+14,27,"sit on high stool, stand up",120,True
+14,28,"sit on high stool, stand up",120,True
+14,29,"sit on stepstool, stand up, swing legs",120,True
+14,30,"sit on stepstool, ankle on other knee, hand on chin",120,True
+14,31,"sit on stepstool, stand up",120,True
+14,32,"sit on stepstool, stand up",120,True
+14,33,climb ladder,120,True
+14,34,climb ladder,120,True
+14,35,climb ladder,120,True
+14,36,"sit on stepstool, stand up",120,True
+14,37,drink soda,120,True
+15,1,walk/wander,120,True
+15,2,"climb, step over, sit on, stand on stepstool",120,True
+15,3,walk/wander,120,True
+15,4,"wash windows, paint; hand signals; dance - Egyptian walk, the Dive, the Twist, the Cabbage Patch; boxing",120,True
+15,5,"wash windows, paint; hand signals; dance - Egyptian walk, the Dive, the Twist, the Cabbage Patch; boxing",120,True
+15,6,"lean forward, reach for",120,True
+15,7,"lean forward, tiptoe, reach for",120,True
+15,8,hand signals - horizontally revolve forearms,120,True
+15,9,walk/wander,120,True
+15,10,"sit on high stool, stand up",120,True
+15,11,"wash windows, paint figure eights; hand signals",120,True
+15,12,"wash windows; basketball - dribble, lay-up shot, pass; throw ball; dance - Egyptian walk, the Dive, the Twist; strew",120,True
+15,13,boxing,120,True
+15,14,walk/wander,120,True
+16,1,jump,120,True
+16,2,jump,120,True
+16,3,high jump,120,True
+16,4,high jump,120,True
+16,5,forward jump,120,True
+16,6,forward jump,120,True
+16,7,forward jump,120,True
+16,8,"run/jog, sudden stop",120,True
+16,9,forward jump,120,True
+16,10,forward jump,120,True
+16,11,"walk, veer left",120,True
+16,12,"walk, veer left",120,True
+16,13,"walk, veer right",120,True
+16,14,"walk, veer right",120,True
+16,15,walk,120,True
+16,16,walk,120,True
+16,17,"walk, 90-degree left turn",120,True
+16,18,"walk, 90-degree left turn",120,True
+16,19,"walk, 90-degree right turn",120,True
+16,20,"walk, 90-degree right turn",120,True
+16,21,walk,120,True
+16,22,walk,120,True
+16,23,"walk, veer left",120,True
+16,24,"walk, veer left",120,True
+16,25,"walk, veer right",120,True
+16,26,"walk, veer right",120,True
+16,27,"walk, 90-degree left turn",120,True
+16,28,"walk, 90-degree left turn",120,True
+16,29,"walk, 90-degree right turn",120,True
+16,30,"walk, 90-degree right turn",120,True
+16,31,walk,120,True
+16,32,walk,120,True
+16,33,"slow walk, stop",120,True
+16,34,"slow walk, stop",120,True
+16,35,run/jog,120,True
+16,36,run/jog,120,True
+16,37,"run/jog, veer left",120,True
+16,38,"run/jog, veer left",120,True
+16,39,"run/jog, veer right",120,True
+16,40,"run/jog, veer right",120,True
+16,41,"run/jog, 90-degree left turn",120,True
+16,42,"run/jog, 90-degree left turn",120,True
+16,43,"run/jog, 90-degree right turn",120,True
+16,44,"run/jog, 90-degree right turn",120,True
+16,45,run/jog,120,True
+16,46,run/jog,120,True
+16,47,walk,120,True
+16,48,"run, veer left",120,True
+16,49,"run, veer right",120,True
+16,50,"run, veer right",120,True
+16,51,"run, 90-degree left turn",120,True
+16,52,"run, 90-degree left turn",120,True
+16,53,"run, 90-degree right turn",120,True
+16,54,"run, 90-degree right turn",120,True
+16,55,run,120,True
+16,56,run/jog,120,True
+16,57,"run/jog, sudden stop",120,True
+16,58,walk,120,True
+17,1,"walk with anger, frustration",120,True
+17,2,"walk with anger, frustration",120,True
+17,3,walk stealthily,120,True
+17,4,walk stealthily,120,True
+17,5,walk/hobble,120,True
+17,6,"whistle, walk jauntily",120,True
+17,7,"whistle, walk jauntily",120,True
+17,8,"muscular, heavyset person's walk",120,True
+17,9,"muscular, heavyset person's walk",120,True
+17,10,boxing,120,True
+18,1,"walk, shake hands (2 subjects - subject A)",120,True
+18,2,"walk, shake hands (2 subjects - subject A)",120,True
+18,3,A pulls B; B resists (2 subjects - subject A),120,True
+18,4,A pulls B; B resists (2 subjects - subject A),120,True
+18,5,A pulls B by the elbow; B resists (2 subjects - subject A),120,True
+18,6,A pulls B by the elbow; B resists (2 subjects - subject A),120,True
+18,7,"navigate busy sidewalk; A leads the way, takes B by the arm (2 subjects - subject A)",120,True
+18,8,conversation - explain with hand gestures (2 subjects - subject A),120,True
+18,9,"conversation - explain with hand gestures, walk (2 subjects - subject A)",120,True
+18,10,quarrel - angry hand gestures (2 subjects - subject A),120,True
+18,11,quarrel - angry hand gestures (2 subjects - subject A),120,True
+18,12,"friends meet, hang out; A sits, B joins A (2 subjects - subject A)",120,True
+18,13,"run, scramble for last seat (2 subjects - subject A)",120,True
+18,14,"run, scramble for last seat (2 subjects - subject A)",120,True
+18,15,chicken dance (2 subjects - subject A),120,True
+19,1,"walk, shake hands (2 subjects - subject B)",120,True
+19,2,"walk, shake hands (2 subjects - subject B)",120,True
+19,3,A pulls B; B resists (2 subjects - subject B),120,True
+19,4,A pulls B; B resists (2 subjects - subject B),120,True
+19,5,A pulls B by the elbow; B resists (2 subjects - subject B),120,True
+19,6,A pulls B by the elbow; B resists (2 subjects - subject B),120,True
+19,7,"navigate busy sidewalk; A leads the way, takes B by the arm (2 subjects - subject B)",120,True
+19,8,conversation - explain with hand gestures (2 subjects - subject B),120,True
+19,9,"conversation - explain with hand gestures, walk (2 subjects - subject B)",120,True
+19,10,quarrel - angry hand gestures (2 subjects - subject B),120,True
+19,11,quarrel - angry hand gestures (2 subjects - subject B),120,True
+19,12,"friends meet, hang out; A sits, B joins A (2 subjects - subject B)",120,True
+19,13,"run, scramble for last seat (2 subjects - subject B)",120,True
+19,14,"run, scramble for last seat (2 subjects - subject B)",120,True
+19,15,chicken dance (2 subjects - subject B),120,True
+20,1,chicken dance (2 subjects - subject A),120,True
+20,2,"link arms, walk (2 subjects - subject A)",120,True
+20,3,"link arms, walk (2 subjects - subject A)",120,True
+20,4,synchronized walk (2 subjects - subject A),120,True
+20,5,synchronized walk (2 subjects - subject A),120,True
+20,6,soldiers march (2 subjects - subject A),120,True
+20,7,soldiers march (2 subjects - subject A),120,True
+20,8,zombie march (2 subjects - subject A),120,True
+20,9,nursery rhyme - ring around the rosey (2 subjects - subject A),120,True
+20,10,360-degree two-person whip (2 subjects - subject A),120,True
+20,11,"high-five, walk (2 subjects - subject A)",120,True
+20,12,"low-five, walk (2 subjects - subject A)",120,True
+20,13,blind man's bluff (blindfold tag) (2 subjects - subject A),120,True
+21,1,chicken dance (2 subjects - subject B),120,True
+21,2,"link arms, walk (2 subjects - subject B)",120,True
+21,3,"link arms, walk (2 subjects - subject B)",120,True
+21,4,synchronized walk (2 subjects - subject B),120,True
+21,5,synchronized walk (2 subjects - subject B),120,True
+21,6,soldiers march (2 subjects - subject B),120,True
+21,7,soldiers march (2 subjects - subject B),120,True
+21,8,zombie march (2 subjects - subject B),120,True
+21,9,nursery rhyme - ring around the rosey (2 subjects - subject B),120,True
+21,10,360-degree two-person whip (2 subjects - subject B),120,True
+21,11,"high-five, walk (2 subjects - subject B)",120,True
+21,12,"low-five, walk (2 subjects - subject B)",120,True
+21,13,blind man's bluff (blindfold tag) (2 subjects - subject B),120,True
+22,1,B sits; A pulls up B (2 subjects - subject A),120,True
+22,2,A sits; B pulls up A (2 subjects - subject A),120,True
+22,3,"A sits, holds face in hands; B kneels, comforts A (2 subjects - subject A)",120,True
+22,4,"B comforts A, puts one hand on A's shoulder (2 subjects - subject A)",120,True
+22,5,"A comforts B, puts both hands on B's shoulders (2 subjects - subject A)",120,True
+22,6,"B comforts A, puts both hands on A's shoulders (2 subjects - subject A)",120,True
+22,7,"A comforts B, puts one hand on B's shoulder (2 subjects - subject A)",120,True
+22,8,"hold hands, swing arms, walk (2 subjects - subject A)",120,True
+22,9,"A gives B a shoulder rub; B sits, A stands (2 subjects - subject A)",120,True
+22,10,"A shelters B, a younger child, from harm (2 subjects - subject A)",120,True
+22,11,"B shelters A, a younger child, from harm (2 subjects - subject A)",120,True
+22,12,A stumbles into B (2 subjects - subject A),120,True
+22,13,A passes soda to B; both drink (2 subjects - subject A),120,True
+22,14,alternating squats (2 subjects - subject A),120,True
+22,15,alternating jumping jacks (2 subjects - subject A),120,True
+22,16,synchronized jumping jacks (2 subjects - subject A),120,True
+22,17,"rush up, arm wrestle (2 subjects - subject A)",120,True
+22,18,"A stares down B, leans with hands on high stool (2 subjects - subject A)",120,True
+22,19,"B stares down A, leans with hands on high stool (2 subjects - subject A)",120,True
+22,20,"violence - A picks up high stool, threatens to strike B (2 subjects - subject A)",120,True
+22,21,"conversation - B pounds high stool, points at A (2 subjects - subject A)",120,True
+22,22,walk; B catches keys thrown by A (2 subjects - subject A),120,True
+22,23,walk; A catches keys thrown by B (2 subjects - subject A),120,True
+22,24,walk; B catches wallet thrown by A (2 subjects - subject A),120,True
+22,25,walk; A catches wallet thrown by B (2 subjects - subject A),120,True
+23,1,B sits; A pulls up B (subjects - subject B),120,True
+23,2,A sits; B pulls up A (subjects - subject B),120,True
+23,3,"A sits, holds face in hands; B kneels, comforts A (2 subjects - subject B)",120,True
+23,4,"B comforts A, puts one hand on A's shoulder (2 subjects - subject B)",120,True
+23,5,"A comforts B, puts both hands on B's shoulders (2 subjects - subject B)",120,True
+23,6,"B comforts A, puts both hands on A's shoulders (2 subjects - subject B)",120,True
+23,7,"A comforts B, puts one hand on B's shoulder (2 subjects - subject B)",120,True
+23,8,"hold hands, swing arms, walk (2 subjects - subject B)",120,True
+23,9,"A gives B a shoulder rub; B sits, A stands (subjects - subject B)",120,True
+23,10,"A shelters B, a younger child, from harm (2 subjects - subject B)",120,True
+23,11,"B shelters A, a younger child, from harm (2 subjects - subject B)",120,True
+23,12,A stumbles into B (2 subjects - subject B),120,True
+23,13,A passes soda to B; both drink (2 subjects - subject B),120,True
+23,14,alternating squats (2 subjects - subject B),120,True
+23,15,alternating jumping jacks (2 subjects - subject B),120,True
+23,16,synchronized jumping jacks (2 subjects - subject B),120,True
+23,17,"rush up, arm wrestle (2 subjects - subject B)",120,True
+23,18,"A stares down B, leans with hands on high stool (2 subjects - subject B)",120,True
+23,19,"B stares down A, leans with hands on high stool (2 subjects - subject B)",120,True
+23,20,"violence - A picks up high stool, threatens to strike B (2 subjects - subject B)",120,True
+23,21,"conversation - B pounds high stool, points at A (2 subjects - subject B)",120,True
+23,22,walk; B catches keys thrown by A (2 subjects - subject B),120,True
+23,23,walk; A catches keys thrown by B (2 subjects - subject B),120,True
+23,24,walk; B catches wallet thrown by A (2 subjects - subject B),120,True
+23,25,walk; A catches wallet thrown by B (2 subjects - subject B),120,True
+24,1,"nursery rhyme - ""I'm a little teapot...""",120,True
+25,1,"nursery rhyme - ""I'm a little teapot...""",120,True
+26,1,walk,120,True
+26,2,basketball signals,120,True
+26,3,"nursery rhyme - ""I'm a little teapot...""",120,True
+26,4,"nursery rhyme - ""I'm a little teapot...""",120,True
+26,5,Alaska vacation,120,True
+26,6,Alaska vacation,120,True
+26,7,nursery rhyme - Cock Robin,120,True
+26,8,nursery rhyme - Cock Robin,120,True
+26,9,"bend, pick up",120,True
+26,10,"bend, lift",120,True
+26,11,"bend, lift",120,True
+27,1,walk,120,True
+27,2,basketball signals,120,True
+27,3,"nursery rhyme - ""I'm a little teapot...""",120,True
+27,4,Alaskan vacation,120,True
+27,5,nursery rhyme - Cock Robin,120,True
+27,6,basketball signals,120,True
+27,7,"nursery rhyme - ""I'm a little teapot...""",120,True
+27,8,Alaskan vacation,120,True
+27,9,Alaskan vacation,120,True
+27,10,nursery rhyme - Cock Robin,120,True
+27,11,prairie dog (human subject),120,True
+28,1,basketball signals,120,True
+28,2,"nursery rhyme - ""I'm a little teapot...""",120,True
+28,3,Alaskan vacation,120,True
+28,4,nursery rhyme - Cock Robin,120,True
+28,5,basketball signals,120,True
+28,6,"nursery rhyme - ""I'm a little teapot...""",120,True
+28,7,Alaskan vacation,120,True
+28,8,nursery rhyme - Cock Robin,120,True
+28,9,prairie dog (human subject),120,True
+28,10,whale (human subject),120,True
+28,11,bear (human subject),120,True
+28,12,dog (human subject),120,True
+28,13,snake (human subject),120,True
+28,14,chicken (human subject),120,True
+28,15,monkey (human subject),120,True
+28,16,mouse (human subject),120,True
+28,17,cat (human subject),120,True
+28,18,elephant (human subject),120,True
+28,19,dinosaur (human subject),120,True
+29,1,walk,120,True
+29,2,basketball signals,120,True
+29,3,"nursery rhyme - ""I'm a little teapot...""",120,True
+29,4,Alaskan vacation,120,True
+29,5,Alaskan vacation,120,True
+29,6,nursery rhyme - Cock Robin,120,True
+29,7,basketball signals,120,True
+29,8,"nursery rhyme - ""I'm a little teapot...""",120,True
+29,9,Alaskan vacation,120,True
+29,10,nursery rhyme - Cock Robin,120,True
+29,11,Alaskan vacation,120,True
+29,12,Alaskan vacation,120,True
+29,13,Alaskan vacation,120,True
+29,14,prairie dog (human subject),120,True
+29,15,whale (human subject),120,True
+29,16,bear (human subject),120,True
+29,17,dog (human subject),120,True
+29,18,cat (human subject),120,True
+29,19,fish (human subject),120,True
+29,20,elephant (human subject),120,True
+29,21,mouse (human subject),120,True
+29,22,chicken (human subject),120,True
+29,23,dinosaur (human subject),120,True
+29,24,snake (human subject),120,True
+29,25,monkey (human subject),120,True
+30,1,basketball signals,120,True
+30,2,"nursery rhyme - ""I'm a little teapot...""",120,True
+30,3,Alaskan vacation,120,True
+30,4,Alaskan vacation,120,True
+30,5,nursery rhyme - Cock Robin,120,True
+30,6,nursery rhyme - Cock Robin,120,True
+30,7,basketball signals,120,True
+30,8,"nursery rhyme - ""I'm a little teapot...""",120,True
+30,9,Alaskan vacation,120,True
+30,10,nursery rhyme - Cock Robin,120,True
+30,11,Alaskan vacation,120,True
+30,12,Alaskan vacation,120,True
+30,13,prairie dog (human subject),120,True
+30,14,whale (human subject),120,True
+30,15,bear (human subject),120,True
+30,16,dog (human subject),120,True
+30,17,cat (human subject),120,True
+30,18,elephant (human subject),120,True
+30,19,mouse (human subject),120,True
+30,20,chicken (human subject),120,True
+30,21,snake (human subject),120,True
+30,22,Tyrannosaurus rex (human subject),120,True
+30,23,monkey (human subject),120,True
+31,1,basketball signals,120,True
+31,2,"nursery rhyme - ""I'm a little teapot...""",120,True
+31,3,Alaskan vacation,120,True
+31,4,nursery rhyme - Cock Robin,120,True
+31,5,basketball signals,120,True
+31,6,"nursery rhyme - ""I'm a little teapot...""",120,True
+31,7,Alaskan vacation,120,True
+31,8,nursery rhyme - Cock Robin,120,True
+31,9,Alaskan vacation,120,True
+31,10,Alaskan vacation,120,True
+31,11,prairie dog (human subject),120,True
+31,12,whale (human subject),120,True
+31,13,bear (human subject),120,True
+31,14,dog (human subject),120,True
+31,15,cat (human subject),120,True
+31,16,elephant (human subject),120,True
+31,17,Tyrannosaurus rex (human subject),120,True
+31,18,mouse (human subject),120,True
+31,19,chicken (human subject),120,True
+31,20,snake (human subject),120,True
+31,21,monkey (human subject),120,True
+32,1,walk,120,True
+32,2,walk,120,True
+32,3,basketball signals,120,True
+32,4,"nursery rhyme - ""I'm a little teapot...""",120,True
+32,5,Alaskan vacation,120,True
+32,6,nursery rhyme - Cock Robin,120,True
+32,7,basketball signals,120,True
+32,8,"nursery rhyme - ""I'm a little teapot...""",120,True
+32,9,Alaskan vacation,120,True
+32,10,nursery rhyme - Cock Robin,120,True
+32,11,Alaskan vacation,120,True
+32,12,Alaskan vacation,120,True
+32,13,prairie dog (human subject),120,True
+32,14,bear (human subject),120,True
+32,15,dog (human subject),120,True
+32,16,cat (human subject),120,True
+32,17,elephant (human subject),120,True
+32,18,mouse (human subject),120,True
+32,19,chicken (human subject),120,True
+32,20,Tyrannosaurus rex (human subject),120,True
+32,21,snake (human subject),120,True
+32,22,monkey (human subject),120,True
+33,1,"football - throw, catch (2 subjects - subject A)",60,True
+33,2,"football - throw, catch, jump around (2 subjects - subject A)",60,True
+34,1,"football - throw, catch (2 subjects - subject B)",60,True
+34,2,"football - throw, catch, jump around (2 subjects - subject B)",60,True
+35,1,walk,120,True
+35,2,walk,120,True
+35,3,walk,120,True
+35,4,walk,120,True
+35,5,walk,120,True
+35,6,walk,120,True
+35,7,walk,120,True
+35,8,walk,120,True
+35,9,walk,120,True
+35,10,walk,120,True
+35,11,walk,120,True
+35,12,walk,120,True
+35,13,walk,120,True
+35,14,walk,120,True
+35,15,walk,120,True
+35,16,walk,120,True
+35,17,run/jog,120,True
+35,18,run/jog,120,True
+35,19,run/jog,120,True
+35,20,run/jog,120,True
+35,21,run/jog,120,True
+35,22,run/jog,120,True
+35,23,run/jog,120,True
+35,24,run/jog,120,True
+35,25,run/jog,120,True
+35,26,run/jog,120,True
+35,27,navigate around obstacles,120,True
+35,28,walk,120,True
+35,29,walk,120,True
+35,30,walk,120,True
+35,31,walk,120,True
+35,32,walk,120,True
+35,33,walk,120,True
+35,34,walk,120,True
+36,1,walk on uneven terrain,120,True
+36,2,"walk forward, turn around, walk back",120,True
+36,3,"walk forward, turn around, walk back",120,True
+36,4,walk on uneven terrain,120,True
+36,5,walk on uneven terrain,120,True
+36,6,walk on uneven terrain,120,True
+36,7,walk on uneven terrain,120,True
+36,8,walk on uneven terrain,120,True
+36,9,"walk forward, turn around, walk back",120,True
+36,10,walk on uneven terrain,120,True
+36,11,walk on uneven terrain,120,True
+36,12,walk on uneven terrain,120,True
+36,13,walk on uneven terrain,120,True
+36,14,walk on uneven terrain,120,True
+36,15,walk on uneven terrain,120,True
+36,16,walk on uneven terrain,120,True
+36,17,walk on uneven terrain,120,True
+36,18,walk on uneven terrain,120,True
+36,19,walk on uneven terrain,120,True
+36,20,walk on uneven terrain,120,True
+36,21,walk on uneven terrain,120,True
+36,22,walk on uneven terrain,120,True
+36,23,walk on uneven terrain,120,True
+36,24,walk on uneven terrain,120,True
+36,25,walk on uneven terrain,120,True
+36,26,walk on uneven terrain,120,True
+36,27,walk on uneven terrain,120,True
+36,28,walk on uneven terrain,120,True
+36,29,walk on uneven terrain,120,True
+36,30,walk on uneven terrain,120,True
+36,31,walk on uneven terrain,120,True
+36,32,walk on uneven terrain,120,True
+36,33,walk on uneven terrain,120,True
+36,34,walk on uneven terrain,120,True
+36,35,walk on uneven terrain,120,True
+36,36,walk on uneven terrain,120,True
+36,37,jump/hop on uneven terrain,120,True
+37,1,slow walk,120,True
+38,1,walk,120,True
+38,2,walk,120,True
+38,3,run around in a circle,120,True
+38,4,"walk around, frequent turns, cyclic walk along a line",120,True
+39,1,walk,120,True
+39,2,walk,120,True
+39,3,walk,120,True
+39,4,walk,120,True
+39,5,walk,120,True
+39,6,walk,120,True
+39,7,walk,120,True
+39,8,walk,120,True
+39,9,walk,120,True
+39,10,walk,120,True
+39,11,"walk forward, turn around, walk back",120,True
+39,12,walk,120,True
+39,13,walk,120,True
+39,14,walk,120,True
+40,2,"navigate - walk forward, backward, on a diagonal",120,True
+40,3,"navigate - walk forward, backward, on a diagonal",120,True
+40,4,"navigate - walk forward, backward, on a diagonal",120,True
+40,5,"navigate - walk forward, backward, on a diagonal",120,True
+40,6,"climb, step over, sit on, jump over stepstool",120,True
+40,7,"climb, step over, jump over stepstool",120,True
+40,8,"climb, step over, jump over stepstool",120,True
+40,9,"climb, step over, jump over stepstool",120,True
+40,10,wait for bus,120,True
+40,11,wait for bus,120,True
+40,12,basketball signals,120,True
+41,2,"navigate - walk forward, backward, sideways, on a diagonal",120,True
+41,3,"navigate - walk forward, backward, sideways, on a diagonal",120,True
+41,4,"navigate - walk forward, backward, on a diagonal",120,True
+41,5,"navigate - walk forward, backward, on a diagonal",120,True
+41,6,"navigate - walk forward, backward, on a diagonal",120,True
+41,7,"climb, step over, jump over, navigate around stepstool",120,True
+41,8,"climb, step over, jump over, navigate around stepstool",120,True
+41,9,"climb, step over, jump over, navigate around stepstool",120,True
+41,10,basketball signals,120,True
+41,11,basketball signals,120,True
+42,1,"stretch - rotate head, shoulders, arms, legs",60,True
+43,1,walk,120,True
+43,2,"playground - grip bar, swing body",120,True
+43,3,"playground - grip bar, swing body",120,True
+45,1,walk,120,True
+46,1,walk,120,True
+47,1,"walk forward, turn around, walk back",120,True
+49,1,walk,120,True
+49,2,"jump up and down, hop on one foot",120,True
+49,3,"jump up and down, hop on one foot",120,True
+49,4,"run, leap",120,True
+49,5,"run, leap",120,True
+49,6,cartwheel,120,True
+49,7,cartwheel,120,True
+49,8,cartwheels,120,True
+49,9,"dance - arms held high, side arabesque",120,True
+49,10,"dance - fold in from side arabesque, curl inwards",120,True
+49,11,"dance - fold in from side arabesque, curl inwards",120,True
+49,12,"dance - lean forward, bring back leg forward, arching arms",120,True
+49,13,"dance - fold in from side arabesque, curl inwards",120,True
+49,14,"dance - lean forward, bring back leg forward, arching arms",120,True
+49,15,"static dance pose - folded in, head lowered, leg bent",120,True
+49,16,"dance - fold in from side arabesque, curl inwards",120,True
+49,17,"dance - lean forward, bring back leg forward, arching arms",120,True
+49,18,"balance on one leg, outstretched arms",120,True
+49,19,"balance on one leg, outstretched arms",120,True
+49,20,"balance on one leg, outstretched arms",120,True
+49,21,"acrobatics - spin/twirl, hang on ropes",120,True
+49,22,"dance - lean back on bent leg, balance, bend elbow by ear",120,True
+54,1,monkey (human subject),120,True
+54,2,bear (human subject),120,True
+54,3,penguin (human subject),120,True
+54,4,pterosaur (human subject),120,True
+54,5,pterosaur (human subject),120,True
+54,6,pterosaur (human subject),120,True
+54,7,prairie dog (human subject),120,True
+54,8,roadrunner (human subject),120,True
+54,9,insect/praying mantis (human subject),120,True
+54,10,ghost (human subject),120,True
+54,11,penguin (human subject),120,True
+54,12,dragon (human subject),120,True
+54,13,dragon (human subject),120,True
+54,14,monkey (human subject),120,True
+54,15,prairie dog (human subject),120,True
+54,16,superhero,120,True
+54,17,squirrel (human subject),120,True
+54,18,squirrel (human subject),120,True
+54,19,squirrel - robotic like motion (human subject),120,True
+54,20,"follow path, walk around obstacles",120,True
+54,21,"follow path, walk around obstacles",120,True
+54,22,"follow path, walk around obstacles",120,True
+54,23,monkey (human subject),120,True
+54,24,hummingbird (human subject),120,True
+54,25,chicken (human subject),120,True
+54,26,chicken (human subject),120,True
+54,27,chicken (human subject),120,True
+55,1,"dance, whirl",120,True
+55,2,lambada dance,120,True
+55,3,genie (human subject),120,True
+55,4,walk,120,True
+55,5,hummingbird (human subject),120,True
+55,6,chicken (human subject),120,True
+55,7,chicken (human subject),120,True
+55,8,monkey (human subject),120,True
+55,9,monkey (human subject),120,True
+55,10,hummingbird (human subject),120,True
+55,11,animal (human subject),120,True
+55,12,dancing bear (human subject),120,True
+55,13,insect/praying mantis (human subject),120,True
+55,14,prairie dog (human subject),120,True
+55,15,roadrunner (human subject),120,True
+55,16,panda (human subject),120,True
+55,17,ghost (human subject),120,True
+55,18,penguin (human subject),120,True
+55,19,dragon (human subject),120,True
+55,20,hippo ballerina (human subject),120,True
+55,21,pterosaur (human subject),120,True
+55,22,superhero,120,True
+55,23,devil,120,True
+55,24,various animals (human subject),120,True
+55,25,dancing animal (human subject),120,True
+55,26,monkey (human subject),120,True
+55,27,dancing ant (human subject),120,True
+55,28,monkey/bear (human subject),120,True
+56,1,walk around,120,True
+56,2,"vignettes - fists up, wipe window, yawn, stretch, angrily grab, smash against wall",120,True
+56,3,"vignettes - fists up, wipe window, yawn, stretch, angrily grab, smash against wall, lift open window, throw punches, skip",120,True
+56,4,"vignettes - fists up, wipe window, grab, lift open window, throw punches, yawn, stretch, walk, jump",120,True
+56,5,"vignettes - walk, drink water, run/jog, jump, wipe window, lift open window, throw punches, yawn, stretch",120,True
+56,6,"vignettes - throw punches, grab, skip, yawn, stretch, leap, lift open window, walk, jump/bound",120,True
+56,7,"vignettes - yawn, stretch, walk, run/jog, angrily grab, jump, skip, halt",120,True
+56,8,"vignettes - lift open window, smash against wall, hop, walk, run/jog, yawn, stretch",120,True
+60,1,salsa dance,60,True
+60,2,salsa dance,60,True
+60,3,salsa dance,60,True
+60,4,salsa dance,60,True
+60,5,salsa dance,60,True
+60,6,salsa dance,60,True
+60,7,salsa dance,60,True
+60,8,salsa dance,60,True
+60,9,salsa dance,60,True
+60,10,salsa dance,60,True
+60,11,salsa dance,60,True
+60,12,salsa dance,60,True
+60,13,salsa dance,60,True
+60,14,salsa dance,60,True
+60,15,salsa dance,60,True
+61,1,salsa dance,60,True
+61,2,salsa dance,60,True
+61,3,salsa dance,60,True
+61,4,salsa dance,60,True
+61,5,salsa dance,60,True
+61,6,salsa dance,60,True
+61,7,salsa dance,60,True
+61,8,salsa dance,60,True
+61,9,salsa dance,60,True
+61,10,salsa dance,60,True
+61,11,salsa dance,60,True
+61,12,salsa dance,60,True
+61,13,salsa dance,60,True
+61,14,salsa dance,60,True
+61,15,salsa dance,60,True
+62,1,"bolt loosening, wrench",60,True
+62,2,"bolt tightening, wrench",60,True
+62,3,"sawing, hand saw",60,True
+62,4,screwing,60,True
+62,5,screwing,60,True
+62,6,unscrewing,60,True
+62,7,hammering a nail,60,True
+62,8,hammering a nail,60,True
+62,9,pulling a nail,60,True
+62,10,hammering sequence,60,True
+62,11,cleaning up,60,True
+62,12,hard days drink,60,True
+62,13,moving a stool,60,True
+62,14,opening umbrella,60,True
+62,15,opening umbrella,60,True
+62,16,closing umbrella,60,True
+62,17,opening and closing umbrella,60,True
+62,18,closing a box,60,True
+62,19,opening a box,60,True
+62,20,"closing, moving and opening a box",60,True
+62,21,coiling a rope,60,True
+62,22,dynamic calibration,60,True
+62,23,bolt tightening,60,True
+62,24,"bolt tightening, with putting bolt in",60,True
+62,25,"bolt loosening, wrench",60,True
+63,1,Swing,120,True
+64,1,Swing,120,True
+64,2,Swing,120,True
+64,3,Swing,120,True
+64,4,Swing,120,True
+64,5,Swing,120,True
+64,6,Swing,120,True
+64,7,Swing,120,True
+64,8,Swing,120,True
+64,9,Swing,120,True
+64,10,Swing,120,True
+64,11,Putt,120,True
+64,12,Putt,120,True
+64,13,Putt,120,True
+64,14,Putt,120,True
+64,15,Putt,120,True
+64,16,Placing Tee,120,True
+64,17,Placing Tee,120,True
+64,18,Placing Tee,120,True
+64,19,Placing Tee,120,True
+64,20,Placing Tee,120,True
+64,21,Placing Ball,120,True
+64,22,Placing Ball,120,True
+64,23,Placing Ball,120,True
+64,24,Placing Ball,120,True
+64,25,Placing Ball,120,True
+64,26,Picking up Ball,120,True
+64,27,Picking up Ball,120,True
+64,28,Picking up Ball,120,True
+64,29,Picking up Ball,120,True
+64,30,Picking up Ball,120,True
+69,1,walk forward,120,True
+69,2,walk forward,120,True
+69,3,walk forward,120,True
+69,4,walk forward,120,True
+69,5,walk forward,120,True
+69,6,walk and turn (repeated),120,True
+69,7,walk and turn (repeated),120,True
+69,8,walk and turn (repeated),120,True
+69,9,walk and turn (repeated),120,True
+69,10,walk and turn (repeated),120,True
+69,11,walk and turn (repeated),120,True
+69,12,walk and turn both directions (repeated),120,True
+69,13,"walk, turn in place (repeated)",120,True
+69,14,"walk, turn in place (repeated)",120,True
+69,15,"walk, turn in place (repeated)",120,True
+69,16,turn in place,120,True
+69,17,turn in place,120,True
+69,18,turn in place (opposite direction),120,True
+69,19,turn in place (opposite direction),120,True
+69,20,walk forward 90 degree right turn,120,True
+69,21,walk forward 90 degree right turn,120,True
+69,22,walk forward 90 degree right turn,120,True
+69,23,walk forward 90 degree right turn,120,True
+69,24,walk forward 90 degree left turn,120,True
+69,25,walk forward 90 degree left turn,120,True
+69,26,walk forward 90 degree left turn,120,True
+69,27,walk forward 90 degree left turn,120,True
+69,28,walk forward 90 degree smooth right turn,120,True
+69,29,walk forward 90 degree smooth right turn,120,True
+69,30,walk forward 90 degree smooth right turn,120,True
+69,31,walk forward 90 degree smooth left turn,120,True
+69,32,walk forward 90 degree smooth left turn,120,True
+69,33,walk forward 90 degree smooth left turn,120,True
+69,34,walk backwards and turn,120,True
+69,35,walk backwards and turn,120,True
+69,36,walk backwards and turn,120,True
+69,37,walk backwards and turn,120,True
+69,38,walk backwards and turn (repeated),120,True
+69,39,"walk backward, turn in place",120,True
+69,40,"walk backward, turn in place",120,True
+69,41,"walk backward, turn in place",120,True
+69,42,walk sideways and turn (repeated),120,True
+69,43,walk sideways and turn (repeated),120,True
+69,44,walk sideways and turn (repeated),120,True
+69,45,walk sideways and turn (repeated),120,True
+69,46,walk sideways and turn (repeated),120,True
+69,47,walk sideways and turn (repeated),120,True
+69,48,walk sideways and turn (opposite direction),120,True
+69,49,walk sideways and turn (opposite direction),120,True
+69,50,walk sideways and backwards,120,True
+69,51,walk backwards and turn,120,True
+69,52,walk backwards and turn,120,True
+69,53,walk backwards and turn,120,True
+69,54,walk backwards and turn,120,True
+69,55,walk backwards and turn,120,True
+69,56,walk sideways and turn (opposite direction),120,True
+69,57,walk sideways and turn (opposite direction),120,True
+69,58,walk sideways and turn (opposite direction),120,True
+69,59,walk sideways and turn,120,True
+69,60,walk sideways and turn,120,True
+69,61,walk sideways and turn,120,True
+69,62,walk sideways and turn (opposite direction),120,True
+69,63,walk sideways and turn (opposite direction),120,True
+69,64,walk sideways and turn (opposite direction),120,True
+69,65,walk sideways and turn,120,True
+69,66,walk sideways and turn,120,True
+69,67,walk sideways and turn,120,True
+69,68,"walk forward and pick up object, set down object",120,True
+69,69,"walk forward and pick up object, carry back object",120,True
+69,70,"walk up to object, squat, pick up object, set down in another place.",120,True
+69,71,"walk up to object, squat, pick up object, set down in another place",120,True
+69,72,"walk up to object, pick up object, set down in another place",120,True
+69,73,"walk up to object, lean over, pick up object, set down in another place",120,True
+69,74,"walk up to object, lean over, pick up object, set down in another place",120,True
+69,75,"walk up to object, squat, pick up object, set down in another place",120,True
+70,1,carry 5.5lb suitcase,120,True
+70,2,carry 5.5lb suitcase,120,True
+70,3,carry 19.5lb suitcase,120,True
+70,4,carry 19.5lb suitcase,120,True
+70,5,carry 19.5lb suitcase,120,True
+70,6,carry 19.5lb suitcase,120,True
+70,7,carry 19.5lb suitcase,120,True
+70,8,carry 19.5lb suitcase,120,True
+70,9,carry 19.5lb suitcase,120,True
+70,10,carry 12.5lb suitcase,120,True
+70,11,carry 12.5lb suitcase,120,True
+70,12,carry 12.5lb suitcase,120,True
+70,13,carry 12.5lb suitcase,120,True
+74,1,stiff walk,60,True
+74,2,stiff walk,60,True
+74,3,kick,60,True
+74,4,kick,60,True
+74,5,kick,60,True
+74,6,kick,60,True
+74,7,lifting up,60,True
+74,8,lifting up,60,True
+74,9,tvd,60,True
+74,10,peeping,60,True
+74,11,peeping,60,True
+74,12,thinker,60,True
+74,13,Range of motion,60,True
+74,14,slope 1,60,True
+74,15,slope1,60,True
+74,16,slope 2,60,True
+74,17,slope 2,60,True
+74,18,slope 3,60,True
+74,19,slope 3,60,True
+74,20,stiff walk,60,True
+75,1,run jump,60,True
+75,2,run jump,60,True
+75,3,run jump,60,True
+75,4,wide leg run,60,True
+75,5,cross leg run,60,True
+75,6,180 jump,60,True
+75,7,angle jumps,60,True
+75,8,360 jumps,60,True
+75,9,360 jump,60,True
+75,10,2 jump,60,True
+75,11,2 jump,60,True
+75,12,box jump,60,True
+75,13,hopscotch,60,True
+75,14,hopscotch,60,True
+75,15,long jumps,60,True
+75,16,jump kick,60,True
+75,17,medium sit,60,True
+75,18,high sit,60,True
+75,19,medium sit,60,True
+75,20,low sit,60,True
+76,1,walk backwards then attack with a punch,120,True
+76,2,"walk backwards, feign a few attacks, then attack",120,True
+76,3,avoid attacker,120,True
+76,4,defensive guard pose,120,True
+76,5,swatting at pesky bug,120,True
+76,6,avoid stepping on something,120,True
+76,7,tvd,120,True
+76,8,careful stepping over things,120,True
+76,9,walking backwards,120,True
+76,10,turning,120,True
+76,11,quick large steps backwards,120,True
+77,1,looking around,60,True
+77,2,standing,60,True
+77,3,ready stance,60,True
+77,4,Looking around,60,True
+77,5,look around with flashlight,60,True
+77,6,searching ground,60,True
+77,7,poking ground,60,True
+77,8,investigating thing on ground with two hands,60,True
+77,9,duck to avoid flying object,60,True
+77,10,careful run,60,True
+77,11,careful run,60,True
+77,12,careful run in circle,60,True
+77,13,careful run in figure eight,60,True
+77,14,careful creeping,60,True
+77,15,careful creeping,60,True
+77,16,"laying down, getting up, careful ready pose",60,True
+77,17,"laying down, getting up, careful ready pose",60,True
+77,18,"laying down on back, getting up, careful ready pose",60,True
+77,19,"limping, hurt right leg",60,True
+77,20,"limping, hurt right leg",60,True
+77,21,stretching,60,True
+77,22,"limping, hurt right leg",60,True
+77,23,"limping, hurt right leg",60,True
+77,24,"limping, hurt right leg",60,True
+77,25,careful walk and search,60,True
+77,26,careful walk and search,60,True
+77,27,careful walk and search,60,True
+77,28,careful walk,60,True
+77,29,creeping walk,60,True
+77,30,creeping walk,60,True
+77,31,silent walk,60,True
+77,32,creeping walk,60,True
+77,33,creeping with limp,60,True
+77,34,"creep and pause, repeat",60,True
+78,1,LeftTightTurn         CleanedGRS,120,True
+78,2,RightWideTurn            CleanedGRS,120,True
+78,3,LeftWideTurn     CleanedGRS,120,True
+78,4,SuperTightLeft        CleanedGRS,120,True
+78,5,SuperTightRight         CleanedGRS,120,True
+78,6,RunningStraight       CleanedGRS,120,True
+78,7,RunningWideRight       CleanedGRS,120,True
+78,8,RunningWideLeft      CleanedGRS,120,True
+78,9,RunningTigherLeft      CleanedGRS,120,True
+78,10,RunningTighterRight      CleanedGRS,120,True
+78,11,calibration,120,True
+78,12,RunningNoBall     CleanedGRS,120,True
+78,13,OffensiveMoveSpinLeft            CleanedGRS,120,True
+78,14,OffensiveMoveSpinLeft      CleanedGRS,120,True
+78,15,OffensiveMoveGoRight     CleanedGRS,120,True
+78,16,OffensiveMoveGoLeft         CleanedGRs,120,True
+78,17,OffensiveMoveSpinRight             CleanedGRS,120,True
+78,18,WalkEvasiveLeft      CleanedGRS,120,True
+78,19,WalkEvasiveRight              CleanedGRS,120,True
+78,20,FeintLeftMoveRight            CleanedGRS,120,True
+78,21,FeintRightMoveLeft      CleanedGRS,120,True
+78,22,FakeShotBreakRight     CleanedGRs,120,True
+78,23,FakeShotBreakLeft            CleanedGRS,120,True
+78,24,DefensiveStraightNoStop          CleanedGRS,120,True
+78,25,DefensiveStraightWithStop          CleanedGRS,120,True
+78,26,DefensiveRightStopToStop           CleanedGRS,120,True
+78,27,DefensiveLeftStopToStop              CleanedGRS,120,True
+78,28,DefensiveMoveZigZag           CleanedGRS,120,True
+78,29,DefensiveMoveSideToSide           CleanedGRS,120,True
+78,30,DefensiveMoveSideToSide           CleanedGRS,120,True
+78,31,Pivoting     CleanedGRS,120,True
+78,32,SraightDriveFromStop          Cleaned GRS,120,True
+78,33,RightDrive (left then right)    Cleaned GRS,120,True
+78,34,LeftDrive (right then left)    Cleaned GRS,120,True
+78,35,RightTightTurn    CleanedGRS,120,True
+79,1,chopping wood,60,True
+79,2,swimming,60,True
+79,3,swimming,60,True
+79,4,digging,60,True
+79,5,sewing,60,True
+79,6,hand shake,60,True
+79,7,lost marker,60,True
+79,8,boxing,60,True
+79,9,slicing bread,60,True
+79,10,chopping onions,60,True
+79,11,Subject calibration,60,True
+79,12,eating dinner,60,True
+79,13,mixing batter,60,True
+79,14,making dough,60,True
+79,15,eating a sandwich,60,True
+79,16,buying something,60,True
+79,17,playing violin,60,True
+79,18,playing drums,60,True
+79,19,playing piano,60,True
+79,20,hanging a picture,60,True
+79,21,putting on a pull over,60,True
+79,22,range of motion,60,True
+79,23,putting on a jacket,60,True
+79,24,putting on button up sweater,60,True
+79,25,moving heavy box,60,True
+79,26,planting a tree,60,True
+79,27,planting a plant,60,True
+79,28,putting on a ball cap,60,True
+79,29,putting on a dress,60,True
+79,30,pushing a swing,60,True
+79,31,writing on a chalkboard,60,True
+79,32,writing on a chalkboard,60,True
+79,33,chug a beer,60,True
+79,34,fishing,60,True
+79,35,fishing,60,True
+79,36,answering the phone,60,True
+79,37,dialing phone,60,True
+79,38,drinking water,60,True
+79,39,sipping martinee,60,True
+79,40,drinking a soda,60,True
+79,41,sipping coffee,60,True
+79,42,eating soup,60,True
+79,43,painting,60,True
+79,44,washing a window,60,True
+79,45,bear,60,True
+79,46,bear,60,True
+79,47,chicken,60,True
+79,48,elephant,60,True
+79,49,monkey,60,True
+79,50,mouse,60,True
+79,51,chipmunk,60,True
+79,52,prairie dog,60,True
+79,53,dog,60,True
+79,54,snake,60,True
+79,55,sweeping,60,True
+79,56,T-rex,60,True
+79,57,fish,60,True
+79,58,bird,60,True
+79,59,cat,60,True
+79,60,chicken,60,True
+79,61,cow,60,True
+79,62,chicken,60,True
+79,63,tiger,60,True
+79,64,penguin,60,True
+79,65,horse,60,True
+79,66,movie and trial dont match,60,True
+79,67,no movie,60,True
+79,68,cold,60,True
+79,69,very happy,60,True
+79,70,laughing,60,True
+79,71,sad,60,True
+79,72,crying,60,True
+79,73,scared,60,True
+79,74,upset,60,True
+79,75,channel surfing,60,True
+79,76,driving,60,True
+79,77,vacuuming,60,True
+79,78,taking a movie,60,True
+79,79,putting on headphones,60,True
+79,80,using a palm pilot,60,True
+79,81,brushing teeth,60,True
+79,82,putting on deoderant,60,True
+79,83,shaving,60,True
+79,84,combing hair,60,True
+79,85,typing on a laptop,60,True
+79,86,shooting bow and arrow,60,True
+79,87,raking,60,True
+79,88,swatting at a fly,60,True
+79,89,holding a baby,60,True
+79,90,washing,60,True
+79,91,football,60,True
+79,92,frisbee,60,True
+79,93,weight lifting,60,True
+79,94,flexing,60,True
+79,95,rowing,60,True
+79,96,shooting a gun,60,True
+80,1,shaking hands,60,True
+80,2,chopping onions,60,True
+80,3,shooting a gun,60,True
+80,4,sewing,60,True
+80,5,digging a hole,60,True
+80,6,paying for something,60,True
+80,7,hanging picture,60,True
+80,8,picking up something,60,True
+80,9,planting a flower,60,True
+80,10,boxing,60,True
+80,11,putting on a sweater,60,True
+80,12,fishing,60,True
+80,13,drumming,60,True
+80,14,teaching,60,True
+80,15,putting on a coat,60,True
+80,16,mixing batter,60,True
+80,17,hand mixing dough,60,True
+80,18,vacuuming,60,True
+80,19,pushing broom,60,True
+80,20,planting,60,True
+80,21,pushing swing,60,True
+80,22,putting on a hat,60,True
+80,23,putting on a skirt,60,True
+80,24,eating,60,True
+80,25,answering a phone,60,True
+80,26,dialing phone,60,True
+80,27,setting glass of water,60,True
+80,28,drinking and smoking,60,True
+80,29,chugging,60,True
+80,30,range of motion,60,True
+80,31,making coffee,60,True
+80,32,slicing,60,True
+80,33,eating soup,60,True
+80,34,rake leaves,60,True
+80,35,putting on headphones,60,True
+80,36,violin,60,True
+80,37,TV,60,True
+80,38,driving,60,True
+80,39,tvd,60,True
+80,40,drinking from bottle,60,True
+80,41,freezing,60,True
+80,42,freezing,60,True
+80,43,happy,60,True
+80,44,laughing,60,True
+80,45,crying,60,True
+80,46,crying,60,True
+80,47,tvd,60,True
+80,48,arguing,60,True
+80,49,gorilla,60,True
+80,50,cleaning window,60,True
+80,51,chicken,60,True
+80,52,dog,60,True
+80,53,elephant,60,True
+80,54,monkey,60,True
+80,55,mouse,60,True
+80,56,chip monk,60,True
+80,57,prairie dog,60,True
+80,58,snake,60,True
+80,59,panther,60,True
+80,60,tvd,60,True
+80,61,sweeping,60,True
+80,62,bird,60,True
+80,63,chicken,60,True
+80,64,cat,60,True
+80,65,fish,60,True
+80,66,tvd,60,True
+80,67,tvd,60,True
+80,68,tvd,60,True
+80,69,painting,60,True
+80,70,piano,60,True
+80,71,chopping wood,60,True
+80,72,swimming,60,True
+80,73,shaking hands,60,True
+81,1,fix hair and walk forward,120,True
+81,2,walk forward,120,True
+81,3,walk,120,True
+81,4,walk at a brisk pace,120,True
+81,5,push heavy object,120,True
+81,6,push heavy box,120,True
+81,7,pull heavy object,120,True
+81,8,drag heavy object,120,True
+81,9,drag heavy object,120,True
+81,10,push object that is high in air,120,True
+81,11,push object that is high in air,120,True
+81,12,jump backwards off ledge,120,True
+81,13,jump backwards off ledge,120,True
+81,14,climb backwards off ledge,120,True
+81,15,climb backwards off ledge,120,True
+81,16,tvd,120,True
+81,17,walk forward,120,True
+81,18,adjust hair walk forward,120,True
+82,1,Static pose,120,True
+82,2,Jump off ledge,120,True
+82,3,Jump off ledge,120,True
+82,4,Jump off ledge,120,True
+82,5,sitting on ground relaxing,120,True
+82,6,Pushing on heavy object,120,True
+82,7,Pushing on heavy object,120,True
+82,8,stand still; casual walk forward,120,True
+82,9,confident walk forward,120,True
+82,10,sad walk forward,120,True
+82,11,normal walk forward,120,True
+82,12,happy or fast walk forward,120,True
+82,13,normal walk forward,120,True
+82,14,walk forward and slow down,120,True
+82,15,walk forward and turn sideways,120,True
+82,16,bang on high object,120,True
+82,17,bang on high object,120,True
+82,18,static pose,120,True
+83,1,large sidestep to right,120,True
+83,2,sidestep to the right and up a ledge,120,True
+83,3,large step to a short ledge,120,True
+83,4,large sidestep to right,120,True
+83,5,very large sidestep to right,120,True
+83,6,very large sidestep to right and down,120,True
+83,7,short sidestep to right and down,120,True
+83,8,medium step forward and down,120,True
+83,9,short step forward and down,120,True
+83,10,medium step forward and down,120,True
+83,11,static pose,120,True
+83,12,medium sidestep to right and down,120,True
+83,13,large sidestep to right,120,True
+83,14,short sidestep to left and down,120,True
+83,15,short step forward,120,True
+83,16,medium sidestep to left and down,120,True
+83,17,medium step to left and down,120,True
+83,18,short step to left and forward,120,True
+83,19,medium sidestep to left,120,True
+83,20,medium step forward,120,True
+83,21,large step to left and forward,120,True
+83,22,stretching,120,True
+83,23,short sidestep to left and up,120,True
+83,24,medium step to left and up,120,True
+83,25,short step forward and up,120,True
+83,26,"medium step to left, forward, and up",120,True
+83,27,walk forward stepping up stairs,120,True
+83,28,walk forward stepping up stairs,120,True
+83,29,walk forward stepping up stairs,120,True
+83,30,walk forward stepping up stairs,120,True
+83,31,walk forward stepping up stairs,120,True
+83,32,walk forward stepping up stairs,120,True
+83,33,sidestep to right then back to left,120,True
+83,34,walk forward and up stairs,120,True
+83,35,walk forward and stepping up stairs,120,True
+83,36,walk forward turn 90 degrees left walk forward,120,True
+83,37,walk forward turn 90 degrees right walk forward,120,True
+83,38,walk forward turn 90 degrees left walk forward,120,True
+83,39,walk forward turn 90 degrees right walk forward,120,True
+83,40,hop forward,120,True
+83,41,hop forward,120,True
+83,42,long jump forward,120,True
+83,43,long jump forward,120,True
+83,44,medium step forward,120,True
+83,45,hop forward,120,True
+83,46,medium hop forward,120,True
+83,47,long jump forward,120,True
+83,48,short hop forward,120,True
+83,49,medium hop forward,120,True
+83,50,long jump forward,120,True
+83,51,hop turn 90 degrees left in air,120,True
+83,52,hop turn 90 degrees left in air,120,True
+83,53,hop turn 90 degrees left in air,120,True
+83,54,hop turn 180 degrees left in air,120,True
+83,55,medium sidestep to right,120,True
+83,56,hop turn left 180 degrees in air,120,True
+83,57,hop turn left 180 degrees in air,120,True
+83,58,hop turn left 270 degrees in air,120,True
+83,59,hop turn left 270 degrees in air,120,True
+83,60,hop turn left 270 degrees in air,120,True
+83,61,hop turn 360 degrees left in air,120,True
+83,62,hop turn left 360 degrees in air,120,True
+83,63,large sidestep to right and forward,120,True
+83,64,hop and turn right 360 degrees in air,120,True
+83,65,hop and turn right 360 degrees in air,120,True
+83,66,short sidestep to right,120,True
+83,67,short sidestep to the right,120,True
+83,68,medium sidestep to right,120,True
+85,1,JumpTwist,120,True
+85,2,JumpTwist,120,True
+85,3,UpRightSequence,120,True
+85,4,FancyFootWork,120,True
+85,5,HandStandKicks,120,True
+85,6,KickFlip,120,True
+85,7,KickFlipStumble,120,True
+85,8,Helicopter,120,True
+85,9,motorcycle pose,120,True
+85,10,EndofBreakDance,120,True
+85,11,UpRightSequence,120,True
+85,12,LongSequenceGood,120,True
+85,13,BadStartSequnce,120,True
+85,14,BreakSequencewithFlips,120,True
+85,15,90TwistsFall,120,True
+86,1,jumps kicks and punches,120,True
+86,2,"walk, squats, run, stretch, jumps, punches, and drinking",120,True
+86,3,"walking, running, jumping, kicking, and stretching",120,True
+86,4,"walking, stretching, punching, chopping, and drinking",120,True
+86,5,"walking, jumping, jumping jacks,  jumping on one foot, punching, chopping,",120,True
+86,6,"walking, running, kicking, punching, knee kicking, and stretching",120,True
+86,7,"walking, swinging arms, stretching, jumping on one leg, and jumping",120,True
+86,8,"walking, squats, stretching, kicking, and punching",120,True
+86,9,"walking, sitting, looking, stand up",120,True
+86,10,"walk around, sit, stand up, and running",120,True
+86,11,"walking, stretching, walking and turning",120,True
+86,12,"walking, dragging, sweeping, dustpan, wipe window, and wipe mirror",120,True
+86,13,"walking around, walk up ladder, step down ladder",120,True
+86,14,"bouncing basketball, shooting basketball, dribble basketball, two handed dribble",120,True
+86,15,"walking, sitting, hand motions",120,True
+87,1,Jump with kick and spin,60,True
+87,2,T-Pose,60,True
+87,3,Backflip,60,True
+87,4,backflip,60,True
+87,5,cartwheels,60,True
+88,1,backflip,60,True
+88,2,"backflips, jump onto platform, handstands, vertical pushups",60,True
+88,3,motorcycle pose,60,True
+88,4,"stretches, cartwheels, flips, spin kicks, spins, and fall",60,True
+88,5,cartwheel into backflip,60,True
+88,6,jump and spin kick,60,True
+88,7,cartwheel,60,True
+88,8,crouch and flip backward on hands,60,True
+88,9,stretch and cartwheel,60,True
+88,10,stretch and spin,60,True
+88,11,stretches and jumps,60,True
+89,1,balance object on forehead,60,True
+89,2,motorcycle pose,60,True
+89,3,flip and stand on one hand,60,True
+89,4,"spins, flips, stand on one hand",60,True
+89,5,"spin upside down, handstand, flips",60,True
+89,6,balance beam,60,True
+90,1,bkwd summersult,120,True
+90,2,cartwheel,120,True
+90,3,cartwheel,120,True
+90,4,cartwheel,120,True
+90,5,jump kick,120,True
+90,6,jump kick,120,True
+90,7,jump kick,120,True
+90,8,side flip,120,True
+90,9,Flip forward onto hands and back again,120,True
+90,10,tvd,120,True
+90,11,hand spring,120,True
+90,12,bck flp twst fall,120,True
+90,13,bck flp twst fall,120,True
+90,14,front hand flip,120,True
+90,15,front hand flip,120,True
+90,16,fall on face,120,True
+90,17,BannanaPeelSlip,120,True
+90,18,RugPullFall,120,True
+90,19,monkey backflip,120,True
+90,20,monkey sequence,120,True
+90,21,monkey sequence,120,True
+90,22,straight walk,120,True
+90,23,straight walk,120,True
+90,24,ball mount,120,True
+90,25,fwd ball walk,120,True
+90,26,fwd ball walk,120,True
+90,27,bwk ball walk,120,True
+90,28,breakdance,120,True
+90,29,sequesnce,120,True
+90,30,russian dance,120,True
+90,31,russian dance,120,True
+90,32,moonwalk,120,True
+90,33,arm up wide leg roll,120,True
+90,34,wide leg roll,120,True
+90,35,wide leg roll,120,True
+90,36,wide leg roll,120,True
+91,1,Walk digital figure eight,120,True
+91,2,WalkStraight,120,True
+91,3,Walk figure eight,120,True
+91,4,Walking,120,True
+91,5,Mummy Walk,120,True
+91,6,Motorcycle Pose,120,True
+91,7,mummy8,120,True
+91,8,mummyDigital8,120,True
+91,9,DrunkWalk,120,True
+91,10,SlowWalk,120,True
+91,11,LavishWalk,120,True
+91,12,TooCoolWalk,120,True
+91,13,SadWalk,120,True
+91,14,DepressedWalk,120,True
+91,15,ClumsyWalk,120,True
+91,16,Limp,120,True
+91,17,QuickWalk,120,True
+91,18,CarefulWalk LookingAround,120,True
+91,19,March,120,True
+91,20,ShyWalk,120,True
+91,21,acheyWalk,120,True
+91,22,CasualQuickWalk,120,True
+91,23,CoolWalk,120,True
+91,24,HurtLegWalk,120,True
+91,25,DragBadLegWalk,120,True
+91,26,HurtStomachWalk,120,True
+91,27,SlowWalk,120,True
+91,28,GhettoWalk,120,True
+91,29,NormalWalk,120,True
+91,30,SexyWalk,120,True
+91,31,NormalWalk,120,True
+91,32,ScaredWalk,120,True
+91,33,MachoWalk,120,True
+91,34,NormalWalk,120,True
+91,35,TrafficWalk,120,True
+91,36,WalkStraight,120,True
+91,37,Forward,120,True
+91,38,SmallForward,120,True
+91,39,JumpForward,120,True
+91,40,JumpForward,120,True
+91,41,JumpForward,120,True
+91,42,JumpForward,120,True
+91,43,JumpSmallForward,120,True
+91,44,JumpSmallForward,120,True
+91,45,JumpForward,120,True
+91,46,Jump Turn,120,True
+91,47,Jump Turn,120,True
+91,48,JumpTurn,120,True
+91,49,Jump Turn,120,True
+91,50,JumpTurn,120,True
+91,51,FurtherJumpTurn,120,True
+91,52,SmallJumpTurn,120,True
+91,53,180 degree jump,120,True
+91,54,180,120,True
+91,55,180,120,True
+91,56,90,120,True
+91,57,WalkForward,120,True
+91,58,270,120,True
+91,59,360 smallStumble,120,True
+91,60,360,120,True
+91,61,360,120,True
+91,62,walkFigure8,120,True
+93,1,Motorcycle Pose,120,True
+93,2,rangeOfMotion,120,True
+93,3,charleston_01,120,True
+93,4,charleston_side_by_side_female,120,True
+93,5,charleston_side_by_side_male,120,True
+93,6,lindyHop2,120,True
+93,7,Casual Walk,120,True
+93,8,xtra fancY charleston,120,True
+94,1,c3d,120,True
+94,2,c3d,120,True
+94,3,c3d,120,True
+94,4,c3d,120,True
+94,5,c3d,120,True
+94,6,c3d,120,True
+94,7,c3d,120,True
+94,8,c3d,120,True
+94,9,c3d,120,True
+94,10,c3d,120,True
+94,11,c3d,120,True
+94,12,c3d,120,True
+94,13,c3d,120,True
+94,14,c3d,120,True
+94,15,c3d,120,True
+94,16,c3d,120,True
+102,1,RightWideTurn,120,True
+102,2,LeftWideTurn,120,True
+102,3,SuperTightLeft,120,True
+102,4,SuperTightRight,120,True
+102,5,RunningStraight,120,True
+102,6,RunningWideRight,120,True
+102,7,RunningWideLeft,120,True
+102,8,RunningTighterRight,120,True
+102,9,calibration,120,True
+102,10,RunningNoBall,120,True
+102,11,OffensiveMoveSpinLeft,120,True
+102,12,OffensiveMoveSpinLeft,120,True
+102,13,OffensiveMoveGoRight,120,True
+102,14,OffensiveMoveGoLeft,120,True
+102,15,OffensiveMoveSpinRight,120,True
+102,16,WalkEvasiveLeft,120,True
+102,17,WalkEvasiveRight,120,True
+102,18,FeintLeftMoveRight,120,True
+102,19,FeintRightMoveLeft,120,True
+102,20,FakeShotBreakRight,120,True
+102,21,FakeShotBreakLeft,120,True
+102,22,DefensiveStraightNoStop,120,True
+102,23,DefensiveStraightWithStop,120,True
+102,24,DefensiveRightStopToStop,120,True
+102,25,DefensiveLeftStopToStop,120,True
+102,26,DefensiveMoveZigZag,120,True
+102,27,DefensiveMoveSideToSide,120,True
+102,28,DefensiveMoveSideToSide,120,True
+102,29,Pivoting,120,True
+102,30,SraightDriveFromStop,120,True
+102,31,RightDrive (left then right),120,True
+102,32,LeftDrive (right then left),120,True
+102,33,RightTightTurn,120,True
+103,1,tvd,120,True
+103,2,rangeOfMotion_01,120,True
+103,3,charleston_01,120,True
+103,4,charleston_side_by_side_female,120,True
+103,5,charleston_side_by_side_male,120,True
+103,6,lindyHop2,120,True
+103,7,Casual Walk,120,True
+103,8,xtra fancY charleston,120,True
+104,1,JogThrough,120,True
+104,2,"neutral Male walk, exact footfalls",120,True
+104,3,"Frankenstein male walk, exact footfalls",120,True
+104,4,JogThrough,120,True
+104,5,tvd,120,True
+104,6,StartJog,120,True
+104,7,tvd,120,True
+104,8,StartJog,120,True
+104,9,JogStop,120,True
+104,10,JogStop,120,True
+104,11,HappyGoLuckWalk,120,True
+104,12,ExcitedWalk,120,True
+104,13,StumbleWalk,120,True
+104,14,HappyStartWalk,120,True
+104,15,tvd,120,True
+104,16,SpasticWalk,120,True
+104,17,SpasticStop,120,True
+104,18,SpasticStop,120,True
+104,19,CasualWalk,120,True
+104,20,tvd,120,True
+104,21,tvd,120,True
+104,22,RegularWalk8,120,True
+104,23,tvd,120,True
+104,24,tvd,120,True
+104,25,tvd,120,True
+104,26,tvd,120,True
+104,27,RegularWalkRightAngleTurns,120,True
+104,28,SternWalk,120,True
+104,29,SternWalk,120,True
+104,30,SternWalk8,120,True
+104,31,tvd,120,True
+104,32,SternWalkRightAngleTurns,120,True
+104,33,tvd,120,True
+104,34,tvd,120,True
+104,35,SlowWalk,120,True
+104,36,SlowWalk8,120,True
+104,37,RunThrough,120,True
+104,38,tvd,120,True
+104,39,SlowWalkRightAngleTurns,120,True
+104,40,tvd,120,True
+104,41,ZombieWalk,120,True
+104,42,ZombieWalk8,120,True
+104,43,ZombieWalkRightAngleTurns,120,True
+104,44,AttitudeWalk,120,True
+104,45,AttitudeWalk8,120,True
+104,46,AttitudeWalkRightAngleTurns,120,True
+104,47,tvd,120,True
+104,48,RunThrough,120,True
+104,49,tvd,120,True
+104,50,tvd,120,True
+104,51,tvd,120,True
+104,52,tvd,120,True
+104,53,StartRun,120,True
+104,54,StartRun,120,True
+104,55,StartRun,120,True
+104,56,RunStop,120,True
+104,57,RunStop,120,True
+105,1,WalkDigital8,120,True
+105,2,WalkStraight,120,True
+105,3,Walk8,120,True
+105,4,Digital8,120,True
+105,5,mummyWalk,120,True
+105,6,MotorCyclePose,120,True
+105,7,mummy8,120,True
+105,8,mummyDigital8,120,True
+105,9,DrunkWalk,120,True
+105,10,SlowWalk,120,True
+105,11,LavishWalk,120,True
+105,12,TooCoolWalk,120,True
+105,13,SadWalk,120,True
+105,14,DepressedWalk,120,True
+105,15,ClumsyWalk,120,True
+105,16,Limp,120,True
+105,17,QuickWalk,120,True
+105,18,CarefulWalk LookingAround,120,True
+105,19,March,120,True
+105,20,ShyWalk,120,True
+105,21,acheyWalk,120,True
+105,22,CasualQuickWalk,120,True
+105,23,CoolWalk,120,True
+105,24,HurtLegWalk,120,True
+105,25,DragBadLegWalk,120,True
+105,26,HurtStomachWalk,120,True
+105,27,SlowWalk,120,True
+105,28,GhettoWalk,120,True
+105,29,NormalWalk,120,True
+105,30,SexyWalk,120,True
+105,31,NormalWalk,120,True
+105,32,ScaredWalk,120,True
+105,33,MachoWalk,120,True
+105,34,NormalWalk,120,True
+105,35,TrafficWalk,120,True
+105,36,WalkStraight,120,True
+105,37,Forward,120,True
+105,38,SmallForward,120,True
+105,39,JumpForward,120,True
+105,40,JumpForward,120,True
+105,41,JumpForward,120,True
+105,42,JumpForward,120,True
+105,43,JumpSmallForward,120,True
+105,44,JumpSmallForward,120,True
+105,45,JumpForward,120,True
+105,46,Jump Turn,120,True
+105,47,Jump Turn,120,True
+105,48,JumpTurn,120,True
+105,49,Jump Turn,120,True
+105,50,JumpTurn,120,True
+105,51,FurtherJumpTurn,120,True
+105,52,SmallJumpTurn,120,True
+105,53,180,120,True
+105,54,180,120,True
+105,55,180,120,True
+105,56,90,120,True
+105,57,WalkForward,120,True
+105,58,270,120,True
+105,59,360 smallStumble,120,True
+105,60,360,120,True
+105,61,360,120,True
+105,62,walkFigure8,120,True
+106,1,clean,120,True
+106,2,clean,120,True
+106,3,clean,120,True
+106,4,clean,120,True
+106,5,clean,120,True
+106,6,clean,120,True
+106,7,clean,120,True
+106,8,clean,120,True
+106,9,clean,120,True
+106,10,clean,120,True
+106,11,clean,120,True
+106,12,clean,120,True
+106,13,clean,120,True
+106,14,clean,120,True
+106,15,tvd,120,True
+106,16,clean,120,True
+106,17,clean,120,True
+106,18,clean,120,True
+106,19,clean,120,True
+106,20,clean,120,True
+106,21,bad AMC,120,True
+106,22,clean,120,True
+106,23,clean,120,True
+106,24,clean,120,True
+106,25,clean,120,True
+106,26,clean,120,True
+106,27,clean,120,True
+106,28,clean,120,True
+106,29,clean,120,True
+106,30,clean,120,True
+106,31,clean,120,True
+106,32,clean,120,True
+106,33,clean,120,True
+106,34,clean,120,True
+107,1,tvd,120,True
+107,2,tvd,120,True
+107,3,tvd,120,True
+107,4,tvd,120,True
+107,5,tvd,120,True
+107,6,tvd,120,True
+107,7,tvd,120,True
+107,8,tvd,120,True
+107,9,tvd,120,True
+107,10,tvd,120,True
+107,11,tvd,120,True
+107,12,tvd,120,True
+107,13,tvd,120,True
+107,14,tvd,120,True
+108,1,c3d,120,True
+108,2,c3d,120,True
+108,3,c3d,120,True
+108,4,c3d,120,True
+108,5,c3d,120,True
+108,6,c3d,120,True
+108,7,c3d,120,True
+108,8,c3d,120,True
+108,9,c3d,120,True
+108,10,c3d,120,True
+108,11,c3d,120,True
+108,12,c3d,120,True
+108,13,c3d,120,True
+108,14,c3d,120,True
+108,15,c3d,120,True
+108,16,c3d,120,True
+108,17,c3d,120,True
+108,18,c3d,120,True
+108,19,c3d,120,True
+108,20,c3d,120,True
+108,21,c3d,120,True
+108,22,c3d,120,True
+108,23,c3d,120,True
+108,24,c3d,120,True
+108,25,c3d,120,True
+108,26,c3d,120,True
+108,27,c3d,120,True
+108,28,c3d,120,True
+111,1,Walk backwards,120,True
+111,2,Bow,120,True
+111,3,Crawling,120,True
+111,4,Curtsey,120,True
+111,5,Dance,120,True
+111,6,Get up from floor,120,True
+111,7,Get up from floor,120,True
+111,8,Get up from floor,120,True
+111,9,Get up from chair,120,True
+111,10,get up from chair,120,True
+111,11,get up from chair,120,True
+111,12,Lay down,120,True
+111,13,March,120,True
+111,14,Mope,120,True
+111,15,Motorcycle,120,True
+111,16,Peekaboo,120,True
+111,17,Pick up,120,True
+111,18,Pick up,120,True
+111,19,Punch Kick,120,True
+111,20,Ring around the rosie,120,True
+111,21,Roll over,120,True
+111,22,Range of motion,120,True
+111,23,Run,120,True
+111,24,Run,120,True
+111,25,Shrug,120,True
+111,26,Walk sideways,120,True
+111,27,Walking up stairs,120,True
+111,28,Standing still,120,True
+111,29,Stepping over,120,True
+111,30,Stepping over,120,True
+111,31,Stepping up / stepping down,120,True
+111,32,Stretch and yawn,120,True
+111,33,Throwing,120,True
+111,34,Walk,120,True
+111,35,Walk,120,True
+111,36,Walk and carry,120,True
+111,37,Wave,120,True
+111,38,Yoga,120,True
+111,39,Yoga,120,True
+111,40,Yoga,120,True
+111,41,Yoga,120,True
+113,1,Walk backwards,120,True
+113,2,Bow,120,True
+113,3,Curtsey,120,True
+113,4,Dance,120,True
+113,5,Walk digital 8,120,True
+113,6,Walk figure 8,120,True
+113,7,Run,120,True
+113,8,Lay down and get up,120,True
+113,9,March,120,True
+113,10,"Walk, mope around",120,True
+113,11,Motorcycle,120,True
+113,12,Peekaboo,120,True
+113,13,Punch and kick,120,True
+113,14,Ring around the rosie,120,True
+113,15,Sit in chair and get up,120,True
+113,16,Shrug,120,True
+113,17,Walk sideway,120,True
+113,18,Walk sideways,120,True
+113,19,Walking up and down stairs,120,True
+113,20,Walk up and down stairs,120,True
+113,21,Standing Still,120,True
+113,22,Step over,120,True
+113,23,Stretch and yawn,120,True
+113,24,Throw,120,True
+113,25,Walk,120,True
+113,26,Walk and carry,120,True
+113,27,Wave,120,True
+113,28,Yoga,120,True
+113,29,Yoga,120,True
+114,1,Motorcycle,120,True
+114,2,Getting up from laying down,120,True
+114,3,Range of motion,120,True
+114,4,Getting up from chair,120,True
+114,5,Sitting in chair,120,True
+114,6,Getting up from chair,120,True
+114,7,Walking up and down stairs,120,True
+114,8,Walking up and down stairs,120,True
+114,9,Walking up and down stairs,120,True
+114,10,Stretching,120,True
+114,11,Laying down and getting up,120,True
+114,12,Stretching,120,True
+114,13,Walk,120,True
+114,14,Walk,120,True
+114,15,Walk,120,True
+114,16,Sit down and stretch,120,True
+115,1,"Pick up box, bend from waist",120,True
+115,2,"Pick box up, bend from waist",120,True
+115,3,"Pick box up, bend from waist",120,True
+115,4,"Pick box up, bend from waist",120,True
+115,5,"Pick box up, bend from waist",120,True
+115,6,"Picking box up, bending knees",120,True
+115,7,"Picking box up, bending knees",120,True
+115,8,"Picking box up, bending knees",120,True
+115,9,"Picking box up, bending knees",120,True
+115,10,"Pick box up, bend from waist",120,True
+118,1,Jump,120,True
+118,2,Jump,120,True
+118,3,Jump,120,True
+118,4,Jump,120,True
+118,5,Jump,120,True
+118,6,Jump,120,True
+118,7,Jump,120,True
+118,8,Jump,120,True
+118,9,Jump,120,True
+118,10,Jump,120,True
+118,11,Jump,120,True
+118,12,Jump,120,True
+118,13,Jump,120,True
+118,14,Jump,120,True
+118,15,Jump,120,True
+118,16,Jump,120,True
+118,17,Jump,120,True
+118,18,Jump,120,True
+118,19,Jump,120,True
+118,20,Jump,120,True
+118,21,Jump,120,True
+118,22,Jump,120,True
+118,23,Jump,120,True
+118,24,Jump,120,True
+118,25,Jump,120,True
+118,26,Jump,120,True
+118,27,Jump,120,True
+118,28,Jump,120,True
+118,29,Jump,120,True
+118,30,Jump,120,True
+118,31,Motorcycle,120,True
+118,32,Range of motion,120,True
+120,1,Alien Turn,120,True
+120,2,Gorilla,120,True
+120,3,Mickey cast spell,120,True
+120,4,Mickey Conducting,120,True
+120,5,Mickey Dance,120,True
+120,6,Mickey Dance,120,True
+120,7,Mickey Dance,120,True
+120,8,Mickey sneaky walk,120,True
+120,9,Mickey sneaking walk,120,True
+120,10,Mickey sneaking walk,120,True
+120,11,Mickey sneaking walk,120,True
+120,12,Mickey sneaking walk,120,True
+120,13,Mickey sneaking walk,120,True
+120,14,Mickey sneaking walk,120,True
+120,15,Mickey Surprised,120,True
+120,16,Mickey Surprised,120,True
+120,17,Mickey Walk,120,True
+120,18,Mickey Walk,120,True
+120,19,Walk slow,120,True
+120,20,Walk,120,True
+120,21,Robot,120,True
+120,22,Zombie,120,True
+122,1,clean,120,True
+122,2,clean,120,True
+122,3,clean,120,True
+122,4,clean,120,True
+122,5,clean,120,True
+122,6,clean,120,True
+122,7,clean,120,True
+122,8,clean,120,True
+122,9,clean,120,True
+122,10,clean,120,True
+122,11,c3d,120,True
+122,12,clean,120,True
+122,13,clean,120,True
+122,14,clean,120,True
+122,15,clean,120,True
+122,16,clean,120,True
+122,17,clean,120,True
+122,18,clean,120,True
+122,19,clean,120,True
+122,20,clean,120,True
+122,21,clean,120,True
+122,22,clean,120,True
+122,23,clean,120,True
+122,24,clean,120,True
+122,25,clean,120,True
+122,26,clean,120,True
+122,27,clean,120,True
+122,28,clean,120,True
+122,29,clean,120,True
+122,30,clean,120,True
+122,31,clean,120,True
+122,32,clean,120,True
+122,33,clean,120,True
+122,34,clean,120,True
+122,35,clean,120,True
+122,36,clean,120,True
+122,37,clean,120,True
+122,38,clean,120,True
+122,39,clean,120,True
+122,40,clean,120,True
+122,41,clean,120,True
+122,42,clean,120,True
+122,43,clean,120,True
+122,44,clean,120,True
+122,45,clean,120,True
+122,46,clean,120,True
+122,47,clean,120,True
+122,48,clean,120,True
+122,49,clean,120,True
+122,50,clean,120,True
+122,51,clean,120,True
+122,52,clean,120,True
+122,53,clean,120,True
+122,54,clean,120,True
+122,55,clean,120,True
+122,56,clean,120,True
+122,57,clean,120,True
+122,58,cleaned,120,True
+122,59,clean,120,True
+122,60,clean,120,True
+122,61,clean,120,True
+122,62,clean,120,True
+122,63,clean,120,True
+122,64,clean,120,True
+122,65,clean,120,True
+122,66,clean,120,True
+122,67,clean,120,True
+122,68,clean,120,True
+123,1,15.5 lbs,120,True
+123,2,15.5 lbs,120,True
+123,3,19.5lb,120,True
+123,4,19.5 lbs,120,True
+123,5,19.5 lbs,120,True
+123,6,19.5 lbs,120,True
+123,7,12.5lb,120,True
+123,8,12.5 lbs,120,True
+123,9,12.5 lbs,120,True
+123,10,12.5lb,120,True
+123,11,15.5 lbs,120,True
+123,12,15.5 lbs,120,True
+123,13,15.5 lbs,120,True
+124,1,Baseball Pitch,120,True
+124,2,Baseball Pitch,120,True
+124,3,Basketball Shoot,120,True
+124,4,Basketball Free Throw,120,True
+124,5,Basketball Jump Shot,120,True
+124,6,Basketball Lay Up,120,True
+124,7,Baseball Swing,120,True
+124,8,Baseball Bunt,120,True
+124,9,Frisbee,120,True
+124,10,Motorcycle,120,True
+124,11,2 Foot Jump,120,True
+124,12,Underhand Toss,120,True
+124,13,Underhand Fast Pitch,120,True
+125,1,Breast Stroke,120,True
+125,2,Breast Stroke,120,True
+125,3,Break Stroke,120,True
+125,4,Breast Stroke,120,True
+125,5,Butterfly,120,True
+125,6,Free Style,120,True
+125,7,Motorcycle,120,True
+126,1,Back Stroke,120,True
+126,2,Back Stroke,120,True
+126,3,Breast Stroke,120,True
+126,4,Breast Stroke,120,True
+126,5,Breast Stroke,120,True
+126,6,Fly Stroke,120,True
+126,7,Fly Stroke,120,True
+126,8,Fly Stroke,120,True
+126,9,Fly Stroke,120,True
+126,10,Free Style,120,True
+126,11,Free Style,120,True
+126,12,Free Style,120,True
+126,13,Motorcycle,120,True
+126,14,Range of Motion,120,True
+127,1,Motorcycle,120,True
+127,2,Range of Motion,120,True
+127,3,Run,120,True
+127,4,Walk to Run,120,True
+127,5,Run to Quick Stop,120,True
+127,6,Run,120,True
+127,7,Run,120,True
+127,8,Run,120,True
+127,9,Run Right,120,True
+127,10,Run Right,120,True
+127,11,Run Left,120,True
+127,12,Run Left,120,True
+127,13,Run Side Step Left,120,True
+127,14,Run Side Step Right,120,True
+127,15,Run Turn Left,120,True
+127,16,Run Turn Right,120,True
+127,17,Run Stop Run,120,True
+127,18,Run Stop Run,120,True
+127,19,Run Quick Stop Run,120,True
+127,20,Run Quick Stop Run,120,True
+127,21,Run Jump Stop Run,120,True
+127,22,Run Jump Stop Run,120,True
+127,23,Run Dive Over Roll Run,120,True
+127,24,Run Dive Over Roll Run,120,True
+127,25,Run Jump Over,120,True
+127,26,Run Jump Over,120,True
+127,27,Run Jump Over,120,True
+127,28,Run Jump Over,120,True
+127,29,Run Duck Underneath,120,True
+127,30,Run Duck Underneath,120,True
+127,31,Run Duck Underneath,120,True
+127,32,Run Duck Underneath,120,True
+127,33,Run Over,120,True
+127,34,Run Over,120,True
+127,35,Run Over,120,True
+127,36,Run Over,120,True
+127,37,Run Duck Underneath,120,True
+127,38,Run Duck Underneath,120,True
+128,1,Motorcycle,120,True
+128,2,Run Left,120,True
+128,3,Run Right,120,True
+128,4,Run Duck Underneath,120,True
+128,5,Run Stop Run,120,True
+128,6,Run Stop Run,120,True
+128,7,Run Stop Run,120,True
+128,8,Run Stop Run,120,True
+128,9,Run Roll Underneath,120,True
+128,10,Run Dive Over Roll Run,120,True
+128,11,Run Dive Over Roll Run,120,True
+131,1,Start Walk Stop,120,True
+131,2,Start Walk Stop,120,True
+131,3,Start Hop Stop,120,True
+131,4,Start Hop Stop,120,True
+131,5,Start Duck Underneath Stop,120,True
+131,6,Start Duck Underneath Stop,120,True
+131,7,Jump Stop,120,True
+131,8,Jump Stop,120,True
+131,9,Start Walk Left,120,True
+131,10,Start Walk Left,120,True
+131,11,Start Walk Left,120,True
+131,12,Start Walk Right,120,True
+131,13,Start Walk Right,120,True
+131,14,Start Walk Right,120,True
+132,1,"Walk With Arms Out,  balancing",120,True
+132,2,"Walk With Arms Out,  balancing",120,True
+132,3,"Walk With Arms Out,  balancing",120,True
+132,4,"Walk With Arms Out,  balancing",120,True
+132,5,"Walk With Arms Out,  balancing",120,True
+132,6,"Walk With Arms Out,  balancing",120,True
+132,7,"Walk With Arms Out,  balancing",120,True
+132,8,"Walk With Arms Out,  balancing",120,True
+132,9,"Walk With Arms Out,  balancing",120,True
+132,10,"Walk With Arms Out,  balancing",120,True
+132,11,"Walk With Arms Out,  balancing",120,True
+132,12,"Walk With Arms Out,  balancing",120,True
+132,13,Walk Backwards,120,True
+132,14,Walk Duck Footed,120,True
+132,15,Walk With Knees Bent,120,True
+132,16,Walk Crossover,120,True
+132,17,Walk Fast,120,True
+132,18,Walk Fast,120,True
+132,19,Walk Fast,120,True
+132,20,Walk Fast,120,True
+132,21,Walk Fast,120,True
+132,22,Walk Fast,120,True
+132,23,Hop on left foot,120,True
+132,24,Hop on left foot,120,True
+132,25,Hop on left foot,120,True
+132,26,Hop on left foot,120,True
+132,27,Hop on left foot,120,True
+132,28,Hop on left foot,120,True
+132,29,Bouncy Walk,120,True
+132,30,Bouncy Walk,120,True
+132,31,Bouncy Walk,120,True
+132,32,Bouncy Walk,120,True
+132,33,Bouncy Walk,120,True
+132,34,Bouncy Walk,120,True
+132,35,Walk Leaning To The Right,120,True
+132,36,Walk Leaning To The Right,120,True
+132,37,Marching,120,True
+132,38,Motorcycle,120,True
+132,39,Pigeon Toed Walking,120,True
+132,40,Walk With Stiff Arms,120,True
+132,41,Walk With Stiff Arms,120,True
+132,42,Walk Swinging Shoulders,120,True
+132,43,Walk Swinging Shoulders,120,True
+132,44,Walk Swinging Shoulders,120,True
+132,45,Walk Slow,120,True
+132,46,Walk Slow,120,True
+132,47,Walk Slow,120,True
+132,48,Walk Slow,120,True
+132,49,Walk Slow,120,True
+132,50,Walk Slow,120,True
+132,51,Tpose,120,True
+132,52,Range of Motion,120,True
+132,53,Walk With Legs Apart,120,True
+132,54,Walk With Wild Arms,120,True
+132,55,Walk With Wild Legs,120,True
+132,56,Walk With Wild Legs,120,True
+133,1,Walk Crawl,120,True
+133,2,Walk Crawl,120,True
+133,3,Walk Jump,120,True
+133,4,Walk Jump,120,True
+133,5,Walk Jump,120,True
+133,6,Walk Jump,120,True
+133,7,Walk Jump,120,True
+133,8,Stretch Walk,120,True
+133,9,Stretch Walk,120,True
+133,10,Stretch Walk,120,True
+133,11,Walk Stop Walk,120,True
+133,12,Walk Stop Walk,120,True
+133,13,Walk Stop Walk,120,True
+133,14,Walk Left,120,True
+133,15,Walk Left,120,True
+133,16,Walk Left,120,True
+133,17,Walk Right,120,True
+133,18,Walk Right,120,True
+133,19,Walk Right,120,True
+133,20,Walk Right,120,True
+133,21,Walk,120,True
+133,22,Walk,120,True
+133,23,Walk,120,True
+133,24,Walk ZigZag,120,True
+133,25,Motorcycle,120,True
+133,26,Range of Motion,120,True
+134,1,Duck Under,120,True
+134,2,Go Forward,120,True
+134,3,Lean Turn Right,120,True
+134,4,Motorcycle,120,True
+134,5,Pump Jump,120,True
+134,6,Push Turn Left,120,True
+134,7,Push Turn Left,120,True
+134,8,Push Turn Right,120,True
+134,9,Push Turn Right,120,True
+134,10,Start,120,True
+134,11,Start,120,True
+134,12,Stop and Go,120,True
+134,13,Stop and Go,120,True
+134,14,Stop ang Go,120,True
+134,15,Lean Turn Left,120,True
+135,1,Bassai,120,True
+135,2,Empi,120,True
+135,3,Empi,120,True
+135,4,Front Kick,120,True
+135,5,Gedanbarai,120,True
+135,6,Heiansyodan,120,True
+135,7,Mawashigeri,120,True
+135,8,Motorcycle,120,True
+135,9,Oiduki,120,True
+135,10,Syutouuke,120,True
+135,11,Yokogeri,120,True
+136,1,Walk Bent Forward,120,True
+136,2,Walk Bent Forward,120,True
+136,3,Walk Backwards Bent Forward,120,True
+136,4,Walk Backwards Bent Forward,120,True
+136,5,Walk on Toes Bent Forward,120,True
+136,6,Walk on Toes Bent Forward,120,True
+136,7,Walk Backward on Toes Bent Forward,120,True
+136,8,Walk Backward on Toes Bent Forward,120,True
+136,9,Walk Crouched,120,True
+136,10,Walk Crouched,120,True
+136,11,Walk Backwards Crouched,120,True
+136,12,Walk Backwards Crouched,120,True
+136,13,Walk on Toes Crouched,120,True
+136,14,Walk on Toes Crouched,120,True
+136,15,Walk Backwards on Toes Crouched,120,True
+136,16,Walk Backwards on Toes Crouched,120,True
+136,17,"Flamingo, lift legs high",120,True
+136,18,"Flamingo, lift legs high",120,True
+136,19,Motorcycle,60,True
+136,20,Normal Walk,120,True
+136,21,Normal Walk,120,True
+136,22,Normal Walk,120,True
+136,23,Normal Walk,120,True
+136,24,Normal Walk,120,True
+136,25,Normal Walk Backwards,120,True
+136,26,Normal Walk Backwards,120,True
+136,27,Walk on Toes,120,True
+136,28,Walk on Toes,120,True
+136,29,Walk Backwards on Toes,120,True
+136,30,Walk Backwards on Toes,120,True
+136,31,"Quail, quick little steps",120,True
+136,32,"Quail, quick little steps",120,True
+136,33,Range of Motion,120,True
+137,1,Cat Coffee Mug,120,True
+137,2,Cat Pick Up,120,True
+137,3,Cat Wait,120,True
+137,4,Cat Walk,120,True
+137,5,Chicken Coffee Mug,120,True
+137,6,Chicken Pick Up,120,True
+137,7,Chicken Wait,120,True
+137,8,Chicken Walk,120,True
+137,9,Dinosaur Coffee Mug,120,True
+137,10,Dinosaur Pick Up,120,True
+137,11,Dinosaur Wait,120,True
+137,12,Dinosaur Walk,120,True
+137,13,Drunk Coffee Mug,120,True
+137,14,Drunk Pick Up,120,True
+137,15,Drunk Wait,120,True
+137,16,Drunk Walk,120,True
+137,17,Gangly Teen Coffee Mug,120,True
+137,18,Gangly Teen Pick Up,120,True
+137,19,Gangly Teen Wait,120,True
+137,20,Gangly Teen Walk,120,True
+137,21,Graceful Lady Coffee Mug,120,True
+137,22,Graceful Lady Pick Up,120,True
+137,23,Graceful Lady Wait,120,True
+137,24,Graceful Lady Walk,120,True
+137,25,Motorcycle,120,True
+137,26,Normal Coffee Mug,120,True
+137,27,Normal Pick Up,120,True
+137,28,Normal Wait,120,True
+137,29,Normal Walk,120,True
+137,30,Old Man Coffee Mug,120,True
+137,31,Old Man Pick Up,120,True
+137,32,Old Man Wait,120,True
+137,33,Old Man Walk,120,True
+137,34,Range of Motion,120,True
+137,35,Sexy Lady Coffee Mug,120,True
+137,36,Sexy Lady Pick Up,120,True
+137,37,Sexy Lady Wait,120,True
+137,38,Sexy Lady Walk,120,True
+137,39,Strong Man Coffee Mug,120,True
+137,40,Strong Man Pick Up,120,True
+137,41,Strong Man Wait,120,True
+137,42,Strong Man Walk,120,True
+138,1,Marching,120,True
+138,2,Marching,120,True
+138,3,Marching,120,True
+138,4,Marching,120,True
+138,5,Marching,120,True
+138,6,Marching,120,True
+138,7,Marching,120,True
+138,8,Marching,120,True
+138,9,Marching,120,True
+138,10,Marching,120,True
+138,11,Story,120,True
+138,12,Story,120,True
+138,13,Story,120,True
+138,14,Story,120,True
+138,15,Story,120,True
+138,16,Story,120,True
+138,17,Story,120,True
+138,18,Story,120,True
+138,19,Story,120,True
+138,20,Story,120,True
+138,21,Story,120,True
+138,22,Story,120,True
+138,23,Story,120,True
+138,24,Story,120,True
+138,25,Story,120,True
+138,26,Story,120,True
+138,27,Story,120,True
+138,28,Story,120,True
+138,29,Story,120,True
+138,30,Story,120,True
+138,31,Story,120,True
+138,32,Story,120,True
+138,33,Story,120,True
+138,34,Story,120,True
+138,35,Story,120,True
+138,36,Story,120,True
+138,37,Story,120,True
+138,38,Story,120,True
+138,39,Story,120,True
+138,40,Story,120,True
+138,41,Story,120,True
+138,42,Story,120,True
+138,43,Story,120,True
+138,44,Story,120,True
+138,45,Story,120,True
+138,46,Story,120,True
+138,47,Story,120,True
+138,48,Story,120,True
+138,49,Story,120,True
+138,50,Story,120,True
+138,51,Story,120,True
+138,52,Story,120,True
+138,53,Story,120,True
+138,54,Story,120,True
+138,55,Story,120,True
+139,1,Looking Around,120,True
+139,2,Shifting Weight,120,True
+139,3,Looking Around,120,True
+139,4,Looking Around,120,True
+139,5,Pulling a Gun,120,True
+139,6,Poking Around On The Ground,120,True
+139,7,Poking Around On The Ground,120,True
+139,8,Poking Around On The Ground,120,True
+139,9,Ducking,120,True
+139,10,Run,120,True
+139,11,Run To Sneak,120,True
+139,12,Run in Circles,120,True
+139,13,Run in Circles,120,True
+139,14,Sneak Sideways,120,True
+139,15,Sneak Sideways,120,True
+139,16,Get Up From Ground,120,True
+139,17,Get Up From Ground,120,True
+139,18,Get Up From Ground Laying on Back,120,True
+139,19,Walk Wounded Leg,120,True
+139,20,Walk Wounded Leg,120,True
+139,21,Range Of Motion,120,True
+139,22,Walk Wounded Leg,120,True
+139,23,Walk Wounded Leg,120,True
+139,24,Walk Wounded Leg,120,True
+139,25,Giving Directions,120,True
+139,26,Looking Around,120,True
+139,27,Looking Around,120,True
+139,28,Walking,120,True
+139,29,Sneaking,120,True
+139,30,Walking,120,True
+139,31,Sneaking,120,True
+139,32,Sneaking,120,True
+139,33,Sneaking,120,True
+139,34,Sneaking,120,True
+140,1,Get Up Face Down,120,True
+140,2,Get Up Face Down,120,True
+140,3,Get Up Laying on Side,120,True
+140,4,Get Up Laying on Side,120,True
+140,5,Motorcycle,120,True
+140,6,Idle,120,True
+140,7,Idle,120,True
+140,8,Get Up From Ground Laying on Back,120,True
+140,9,Get Up From Ground Laying on Back,120,True
+141,1,Run,120,True
+141,2,Run,120,True
+141,3,Run,120,True
+141,4,Jump Distances,120,True
+141,5,Jump Sideways,120,True
+141,6,Jump Twist,120,True
+141,7,Walk Up and Over,120,True
+141,8,Steop On Walk Down,120,True
+141,9,Step Over,120,True
+141,10,Toss and Catch,120,True
+141,11,Throw and Catch,120,True
+141,12,"Dance, Twist",120,True
+141,13,Stretch and Yawn,120,True
+141,14,Punch and Kick,120,True
+141,15,Range of Motion,120,True
+141,16,Wave Hello,120,True
+141,17,Sit on Stool,120,True
+141,18,Peek a Boo,120,True
+141,19,Walk,120,True
+141,20,Waiting,120,True
+141,21,Shrug,120,True
+141,22,High Five,120,True
+141,23,Shake Hands,120,True
+141,24,Around the world High Five Low,120,True
+141,25,Walk,120,True
+141,26,Curtsey,120,True
+141,27,Mope,120,True
+141,28,"Slap Hands, Throw it Back",120,True
+141,29,Random Walk,120,True
+141,30,Random Walk,120,True
+141,31,Walk Backwards,120,True
+141,32,"Walk Sideways, Cross Legs",120,True
+141,33,"Walk Sideways, Foot to Foot",120,True
+141,34,Run,120,True
+142,1,Childish,120,True
+142,2,Clumsy,120,True
+142,3,Clumsy,120,True
+142,4,Cool,120,True
+142,5,Depressed,120,True
+142,6,Elated,120,True
+142,7,Elderlyman,120,True
+142,8,Happy,120,True
+142,9,Joy,120,True
+142,10,Lavish,120,True
+142,11,Marching,120,True
+142,12,Painfulleftknee,120,True
+142,13,Relaxed,120,True
+142,14,Rushed,120,True
+142,15,Sad,120,True
+142,16,Scared,120,True
+142,17,Scared,120,True
+142,18,Sexy,120,True
+142,19,Shy,120,True
+142,20,Singing in the rain jump,120,True
+142,21,Singing in the rain jump,120,True
+142,22,Sneaky,120,True
+143,1,Run,120,True
+143,2,Run to Stop,120,True
+143,3,Start to Run,120,True
+143,4,Run Figure 8,120,True
+143,5,Jumping Distances,120,True
+143,6,Jumping Heights,120,True
+143,7,Jumping Sideways,120,True
+143,8,Jumping Twists,120,True
+143,9,Jumping Twists,120,True
+143,10,Walk And Pick up Tool Box,120,True
+143,11,Walk And Pick up Box,120,True
+143,12,Walk And Pick up Toolbox,120,True
+143,13,Walk and Pick up Laundry Basket,120,True
+143,14,Walk And Step Over,120,True
+143,15,Walk And Step Over,120,True
+143,16,Walk And Step Over,120,True
+143,17,Walk Up Stairs And Over,120,True
+143,18,Sit Down And Get Up,120,True
+143,19,Sit On Stool And Get Up,120,True
+143,20,Catch And Throw,120,True
+143,21,Range Of Motion,120,True
+143,22,Catch And Throw Football,120,True
+143,23,Punching,120,True
+143,24,Kicking,120,True
+143,25,Waving,120,True
+143,26,Washing Window,120,True
+143,27,Washing Window,120,True
+143,28,"Sweeping, Push Broom",120,True
+143,29,Pacing,120,True
+143,30,Stretch And Yawn,120,True
+143,31,Hopscotch,120,True
+143,32,Walk,120,True
+143,33,Peek A Boo,120,True
+143,34,Chicken Dance,120,True
+143,35,Macarena Dance,120,True
+143,36,Airplane,120,True
+143,37,Climb Up And Down Ladder,120,True
+143,38,Walk Digital 8,120,True
+143,39,Walk Backwards,120,True
+143,40,Walk Sideways,120,True
+143,41,Sneak,120,True
+143,42,Run,120,True
+144,1,Cartwheels,120,True
+144,2,Cartwheels001,120,True
+144,3,Figure8s,120,True
+144,4,Figure8s001,120,True
+144,5,Front_Kicking,120,True
+144,6,Front_Kicking001,120,True
+144,7,Left_Blocks,120,True
+144,8,Left_Blocks001,120,True
+144,9,Left_Front_Kicking,120,True
+144,10,Left_Front_Kicking001,120,True
+144,11,Left_Lunges,120,True
+144,12,Left_Lunges001,120,True
+144,13,Left_Punch_Sequence001,120,True
+144,14,Left_Punch_Sequence002,120,True
+144,15,Left_Spin_reach001,120,True
+144,16,Left_Spin_reach002,120,True
+144,17,Lunges,120,True
+144,18,Lunges001,120,True
+144,19,motorcycle pose,120,True
+144,20,Punch_Sequence,120,True
+144,21,Punch_Sequence001,120,True
+144,22,Reach_Left001,120,True
+144,23,Reach_Left002,120,True
+144,24,Reach_Right,120,True
+144,25,Reach_Right001,120,True
+144,26,Right_Blocks,120,True
+144,27,Right_Blocks001,120,True
+144,28,Right_Spin_reach,120,True
+144,29,Right_Spin_reach001,120,True
+144,30,Sun Salutation,120,True
+144,31,Sun Salutation001,120,True
+144,32,Sun Salutation002,120,True
+144,33,Walking,120,True
+144,34,Walking001,120,True
