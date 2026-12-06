@@ -104,8 +104,14 @@ def main(argv=None):
                     "actions": [str(x) for x in data["actions"]]}, tmp)
         tmp.replace(path)
 
-    sampler = WeightedRandomSampler(ds.class_weights(len(data["actions"])), num_samples=10**9)
-    loader = iter(DataLoader(ds, batch_size=a.batch, sampler=sampler, drop_last=True))
+    # class-balanced sampling; one "epoch" = len(ds) draws, the loader is re-created as needed
+    sampler = WeightedRandomSampler(ds.class_weights(len(data["actions"])), num_samples=max(len(ds), a.batch))
+    dl = DataLoader(ds, batch_size=a.batch, sampler=sampler, drop_last=True)
+
+    def batches():
+        while True:
+            yield from dl
+    loader = batches()
     diff = Diffusion()
     mean, std = ds.mean.to(dev), ds.std.to(dev)
     warmup = 1000
