@@ -83,7 +83,7 @@ real clips.
 
 ## Results
 
-_To be filled after the overnight run (`runs/main/eval_step*.json`)._
+_To be filled after the overnight run (`runs/main/eval_step*_g*_s*.json`); success criteria are fixed in advance in [EVAL_PLAN.md](EVAL_PLAN.md)._
 
 | | FID ↓ | diversity → | foot skating (m/s) ↓ | jitter (m/s²) | bone-length std (m) ↓ |
 |---|---|---|---|---|---|
@@ -131,7 +131,7 @@ minutes, then checkpoints and exits, leaving time for evaluation and export.
 If another heavy ML job is running (for example a vla-atlas sweep), the
 script waits in 10-minute steps. It gives up for the night if less than 2 h
 would be left. The calendar entry repeats every year, but `ONLY_ON=2026-12-09`
-turns any other date into a no-op. Everything is logged to
+turns any other date into a no-op. Evaluation runs sampling seeds 0–2 at guidance 2.5 plus guidance 1.0, even if training crashes. Everything is logged to
 `runs/main/overnight.log`, and results go to `runs/main/eval_step*.json` and
 `runs/main/motions.json`.
 
