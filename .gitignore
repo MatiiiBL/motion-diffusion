@@ -7,3 +7,4 @@ runs/
 .pytest_cache/
 *.egg-info/
 web/motions_smoke.json
+.coverage

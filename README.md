@@ -1,5 +1,7 @@
 # motion-diffusion
 
+[![tests](https://github.com/MatiiiBL/motion-diffusion/actions/workflows/tests.yml/badge.svg)](https://github.com/MatiiiBL/motion-diffusion/actions/workflows/tests.yml)
+
 A compact **action-conditioned human motion diffusion model** (in the spirit of
 [MDM, Tevet et al. 2023](https://guytevet.github.io/mdm-page/)) trained on the
 **CMU Graphics Lab Motion Capture Database**, with a static **three.js viewer**
@@ -64,7 +66,7 @@ so training uses class-balanced sampling.
 - **Losses.** MSE on x₀, plus MDM's geometric losses: a joint-velocity loss
   and a **foot-contact loss** that penalises foot velocity on frames where
   the ground-truth foot is planted.
-- **Training.** AdamW, lr 2e-4, 1k-step warm-up then cosine decay, EMA weights
+- **Training.** AdamW, lr 2e-4, 1k-step warm-up (capped at 10% of `--steps` for short runs) then cosine decay, EMA weights
   (0.999), batch 64. Checkpoints are written atomically and the run resumes
   automatically.
 
@@ -78,7 +80,7 @@ real clips.
 
 | metric | meaning |
 |---|---|
-| FID (hand-crafted) | Fréchet distance between z-scored motion descriptors (per-joint speed mean/std, joint heights relative to the root, joint spread, root height/speed). **Not comparable to published FIDs**, which use a learned motion encoder; use it to compare checkpoints and ablations. The train-vs-test real-data FID is reported as a reference, not a lower bound: it shifts with the label mix and the number of clips, and a 40-step dry run already scored below it (625 vs 903). |
+| FID (hand-crafted) | Fréchet distance between z-scored motion descriptors (per-joint speed mean/std, joint heights relative to the root, joint spread, root height/speed). **Not comparable to published FIDs**, which use a learned motion encoder; use it to compare checkpoints and ablations. The train-vs-test real-data FID is reported as a reference, not a lower bound: it shifts with the label mix and the number of clips, and a 40-step dry run already scored below it (625 vs 903; measured before the warm-up and hip-facing fixes, so not reproducible on current code). |
 | diversity | mean descriptor distance between random sample pairs (should match real) |
 | foot skating | mean horizontal foot speed (m/s) while the foot is < 5 cm above the floor |
 | jitter | mean joint acceleration (m/s²) |
@@ -104,7 +106,7 @@ Viewer: _link once GitHub Pages is enabled_.
 
 ```bash
 uv venv -p 3.12 && uv pip install -e '.[dev]'
-pytest -q                                                  # 11 unit tests, ~2 s
+pytest -q                                                  # 35 tests, offline, ~10 s on CPU
 
 # tiny smoke run (2 trials per class, ~1 min download, ~1 min train)
 python -m motiondiff.data.prepare --max-per-class 2 --out data/processed/smoke.npz
