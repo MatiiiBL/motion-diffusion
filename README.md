@@ -1,5 +1,7 @@
 # motion-diffusion
 
+[![tests](https://github.com/MatiiiBL/motion-diffusion/actions/workflows/tests.yml/badge.svg)](https://github.com/MatiiiBL/motion-diffusion/actions/workflows/tests.yml)
+
 A compact **action-conditioned human motion diffusion model** (in the spirit of
 [MDM, Tevet et al. 2023](https://guytevet.github.io/mdm-page/)) trained on the
 **CMU Graphics Lab Motion Capture Database**, with a static **three.js viewer**

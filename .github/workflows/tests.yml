@@ -1,12 +1,24 @@
 name: tests
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -e '.[dev]'
-      - run: pytest -q
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      # CPU-only torch wheel (~200 MB instead of ~2 GB with CUDA); no GPU, no dataset download.
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - run: pip install -e '.[dev]'
+      - run: pytest -q --cov=motiondiff --cov-report=term-missing
