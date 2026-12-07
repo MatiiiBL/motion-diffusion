@@ -6,7 +6,7 @@ A compact **action-conditioned human motion diffusion model** (in the spirit of
 that plays generated motions on a skeleton and can be hosted on GitHub Pages.
 
 It runs end to end on a MacBook (PyTorch + Apple MPS): parse raw mocap → train
-a 3.4M-parameter transformer denoiser → sample with classifier-free guidance →
+a 3.35M-parameter transformer denoiser → sample with classifier-free guidance →
 evaluate → view in the browser.
 
 > Status: pipeline built and smoke-tested; **the full training run has not
@@ -16,16 +16,17 @@ evaluate → view in the browser.
 
 | Option | Text labels | Licence / access | Used? |
 |---|---|---|---|
-| HumanML3D, KIT-ML derivatives built on AMASS | yes | Needs an AMASS account and per-sub-dataset licences; no redistribution | no |
+| HumanML3D (built on AMASS) | yes | Needs an AMASS account and per-sub-dataset licences; no redistribution | no |
+| KIT-ML (KIT and CMU mocap) | yes | Free, no login; no licence stated | no |
 | AMASS directly | no | Login + non-commercial research licence | no |
-| **CMU MoCap (ASF/AMC)** | short per-trial descriptions | Free, no login. FAQ: *"may be copied, modified, or redistributed without permission"* | **yes** |
+| **CMU MoCap (ASF/AMC)** | short per-trial descriptions | Free, no login. FAQ: *"may be copied, modified, or redistributed without permission"*. Home page: *"you may not resell this data directly, even in converted form"* | **yes** |
 
-CMU is the only one of these you can download legally without an account, and
-its licence also lets us redistribute derived data (such as the generated and
-reference clips in `web/`). The trade-off is that it has no
+KIT-ML and CMU both download without an account, but only CMU states a
+licence, and it would let us redistribute derived data (such as the generated
+and reference clips the viewer plays). The trade-off is that it has no
 sentence-level text annotations, so this project uses **action conditioning**:
-`data/cmu_index.csv` (all 2,435 trial descriptions, scraped from the CMU
-search page by `motiondiff/data/build_index.py`) is mapped to 7 actions with
+`data/cmu_index.csv` (the 2,435 trial descriptions the CMU search page lists, scraped by
+`motiondiff/data/build_index.py`; the home page quotes 2,605 trials) is mapped to 7 actions with
 keyword rules (`motiondiff/data/prepare.py`). A trial is kept only if exactly
 one action matches, so mixed trials are dropped:
 
@@ -46,10 +47,10 @@ so training uses class-balanced sampling.
 
 - **Parsing.** A small ASF/AMC parser and forward-kinematics module
   (`motiondiff/data/asfamc.py`, unit-tested) turns each trial into joint positions in metres,
-  with Y up. Fingers and thumbs are dropped, leaving **25 joints**.
+  with Y up. Hands, fingers and thumbs are dropped, leaving **25 joints**.
 - **Clips.** Motions are resampled to 20 fps and cut into **3 s windows**
   (60 frames, 0.5 s stride). Each window is canonicalised: the floor sits at
-  y=0, the root starts at the origin, and the body faces +Z at frame 0.
+  y=0, the root starts at x=z=0, and the body faces +Z at frame 0.
 - **Representation.** Each frame stores the absolute root position plus every
   other joint relative to the root (75 dims), z-normalised. Training adds
   left/right mirroring.
@@ -69,13 +70,13 @@ so training uses class-balanced sampling.
 
 ### Evaluation (`python -m motiondiff.sample --eval`)
 
-The split is by **subject**: about 15% of people are held out. Samples are
+The split is by **subject**: about 15% of CMU subject numbers are held out. CMU notes that one person can appear under more than one number, and the held-out share varies a lot by class. Samples are
 generated with the held-out label distribution and compared against held-out
 real clips.
 
 | metric | meaning |
 |---|---|
-| FID (hand-crafted) | Fréchet distance between z-scored motion descriptors (per-joint speed mean/std, joint heights, joint spread, root height/speed). **Not comparable to published FIDs**, which use a learned motion encoder; use it to compare checkpoints and ablations. The train-vs-test real-data FID is reported as the floor for this feature space. |
+| FID (hand-crafted) | Fréchet distance between z-scored motion descriptors (per-joint speed mean/std, joint heights relative to the root, joint spread, root height/speed). **Not comparable to published FIDs**, which use a learned motion encoder; use it to compare checkpoints and ablations. The train-vs-test real-data FID is reported as a reference, not a lower bound: it shifts with the label mix and the number of clips, and a 40-step dry run already scored below it (625 vs 903). |
 | diversity | mean descriptor distance between random sample pairs (should match real) |
 | foot skating | mean horizontal foot speed (m/s) while the foot is < 5 cm above the floor |
 | jitter | mean joint acceleration (m/s²) |
@@ -90,8 +91,8 @@ _To be filled after the overnight run (`runs/main/eval_step*.json`)._
 | real held-out | 0 | _ | _ | _ | ~0 |
 | real train vs test | _ | – | – | – | – |
 | ours, guidance 2.5 | _ | _ | _ | _ | _ |
-| ours, no foot loss (ablation) | _ | _ | _ | _ | _ |
-| ours, guidance 1.0 (ablation) | _ | _ | _ | _ | _ |
+| ours, no foot loss (ablation, planned; not in the overnight run) | _ | _ | _ | _ | _ |
+| ours, guidance 1.0 (ablation, planned; not in the overnight run) | _ | _ | _ | _ | _ |
 
 Training time on an M4 (16 GB): _ h for _ steps.
 
@@ -151,7 +152,8 @@ python -m http.server -d web 8123               # open http://localhost:8123
 ```
 
 Generated clips are drawn with blue bones and held-out real clips with green
-bones; the root trajectory is shown in pink. To publish, enable GitHub Pages with
+bones; the root trajectory is shown in pink. To publish, commit `web/motions.json`
+(the repo has none yet, so the viewer would find no motions), then enable GitHub Pages with
 source "GitHub Actions" and run the **Deploy viewer to Pages** workflow
 (manual trigger only). The viewer also lists `web/motions_smoke.json` if you
 generate one locally (see Quick start). That file is git-ignored.
