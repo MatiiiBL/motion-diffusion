@@ -229,3 +229,12 @@ def test_sample_rejects_invalid_lengths(trained, tmp_path, args, capsys):
     assert "must be" in capsys.readouterr().err
     with pytest.raises(ValueError):
         Diffusion().sample(_ConstX0(torch.zeros(1, 2, 2)), torch.tensor([0]), (1, 2, 2), ddim_steps=0)
+
+
+def test_lr_schedule_reaches_peak_on_short_runs():
+    for total in (40, 100, 2000, 150_000):
+        peak = max(train.lr_scale(s, total) for s in range(total))
+        assert peak > 0.9, (total, peak)  # was 0.011 at 40 steps with a fixed 1000-step warmup
+        assert train.lr_scale(total - 1, total) < 0.01
+    # long runs keep the original 1000-step warmup
+    assert np.isclose(train.lr_scale(499, 150_000), 0.5, atol=1e-3)
