@@ -136,13 +136,14 @@ turns any other date into a no-op. Everything is logged to
 `runs/main/overnight.log`, and results go to `runs/main/eval_step*.json` and
 `runs/main/motions.json`.
 
-**Estimated time on an M4.** The smoke benchmark ran at about 11 it/s at
-batch 64 under `nice -n 19` while the Mac was in use. That puts 150k steps
-at about **3.5–4 h**. Add about **40 min** for the first run's download of
-roughly 500 trials from the CMU server, which is rate-limited to be polite.
-Total: about **4.5 h**, well within the 9.5 h window. The default 150k steps
-finishes the cosine schedule early; to use the rest of the night, raise
-`STEPS` in the plist.
+**Estimated time on an M4.** Two short batch-64 dry runs of the overnight
+script trained at about 4–6.5 it/s while the Mac was in use. That puts the
+default 150k steps at about **6.5–10.5 h**. The first run also downloads
+roughly 500 trials from the CMU server (a dry run fetched about 460 in 10 min),
+rate-limited because CMU asks not to crawl the database. Training gets the
+9.5 h window minus the download and the 25 minutes for evaluation, so on a
+slow night the time budget stops it before 150k steps, partway through the
+cosine schedule.
 
 ### Viewer
 
