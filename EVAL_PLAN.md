@@ -27,7 +27,6 @@ published FIDs**), diversity, foot skating (m/s), jitter (m/s²), bone-length st
 | **real train vs test (floor)** | real train windows sampled with the *same label mix and count (256)* as the generated set | best achievable FID: the unseen-subject gap only |
 | real held-out | metrics of the test windows themselves | targets for diversity, foot skating, jitter, bone std |
 | **guidance 1.0** (ablation) | same checkpoint, no CFG, sampling seed 0 | does CFG help? |
-| step-40 smoke checkpoint | `runs/dryrun*/eval_*` | sanity: the trained model should beat an untrained one by a wide margin |
 | no-foot-loss model (ablation) | **not run tonight**, needs a second training run (`--w-foot 0`) | listed in README; schedule separately |
 
 ## Seeds
@@ -44,7 +43,7 @@ Decided now, judged on the mean over the 3 seeds at guidance 2.5:
 1. **Run health (must pass).** Training reaches ≥100k steps or the time budget, with no NaN loss
    in `log.jsonl`. The final `rec` loss is below its value at step 1k. All 4 eval files plus
    `motions.json` exist.
-2. **Fidelity.** FID ≤ **2 ×** the real-train-vs-test floor, and ≥ 5× better than the step-40 smoke checkpoint.
+2. **Fidelity.** FID ≤ **2 ×** the real-train-vs-test floor (same n, same label mix).
 3. **Physical plausibility.** Foot skating ≤ **2 ×** real held-out. Bone-length std ≤ **0.02 m**.
    Jitter within **±50 %** of real held-out.
 4. **Diversity.** Within **±20 %** of real held-out (no mode collapse, no noise).

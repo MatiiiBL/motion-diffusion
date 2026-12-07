@@ -24,6 +24,7 @@ RUN_DIR=$REPO/runs/$RUN
 LOG=$RUN_DIR/overnight.log
 LOCK=$RUN_DIR/overnight.pid
 mkdir -p "$RUN_DIR"
+export PYTHONUNBUFFERED=1
 
 say() { echo "$(date '+%Y-%m-%d %H:%M:%S') [overnight] $*" | tee -a "$LOG"; }
 
@@ -56,7 +57,7 @@ mins_left() { echo $(( (DEADLINE - $(date +%s)) / 60 )); }
 say "start: run=$RUN steps=$STEPS stop_by='$STOP_BY' ($(mins_left) min)"
 
 # One heavy job at a time on 16 GB: wait while another overnight ML job is running.
-while [ "${WAIT_FOR_JOBS:-1}" != 0 ] && pgrep -f "run_sweep.py|lerobot_eval|lerobot-eval|finetune/train|motiondiff.train" >/dev/null; do
+while [ "${WAIT_FOR_JOBS:-1}" != 0 ] && pgrep -f 'python[0-9.]* .*(run_sweep\.py|lerobot[-_]eval|finetune/train|-m motiondiff\.train)' >/dev/null; do
   [ "$(mins_left)" -lt 120 ] && { say "other heavy job still running and <2 h left; giving up for tonight"; exit 3; }
   say "another heavy job is running; waiting 10 min"; sleep 600
 done
@@ -69,10 +70,17 @@ fi
 
 TRAIN_MIN=$(( $(mins_left) - 25 ))  # keep 25 min for eval + export
 if [ "$TRAIN_MIN" -lt 10 ]; then say "not enough time left to train"; exit 5; fi
-say "training for at most $TRAIN_MIN min"
-nice -n 10 "$PY" -m motiondiff.train --data "$DATA" --run "$RUN_DIR" --steps "$STEPS" --max-minutes "$TRAIN_MIN" >> "$LOG" 2>&1
-rc=$?
-say "train exited with $rc"
+# Train; after a crash, resume from last.pt (up to 3 attempts) while >40 min remain.
+for attempt in 1 2 3; do
+  TRAIN_MIN=$(( $(mins_left) - 25 ))  # keep 25 min for eval + export
+  say "training (attempt $attempt) for at most $TRAIN_MIN min"
+  nice -n 10 "$PY" -m motiondiff.train --data "$DATA" --run "$RUN_DIR" --steps "$STEPS" --max-minutes "$TRAIN_MIN" >> "$LOG" 2>&1
+  rc=$?
+  say "train exited with $rc"
+  [ "$rc" -eq 0 ] && break
+  [ "$(mins_left)" -lt 40 ] && break
+  sleep 30
+done
 # Evaluate whatever checkpoint exists, even after a crash, so the night is not wasted.
 [ -f "$RUN_DIR/last.pt" ] || { say "no checkpoint to evaluate"; exit 6; }
 
