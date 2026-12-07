@@ -204,3 +204,16 @@ def test_sample_eval_and_export(trained, tmp_path):
     assert [m["action"] for m in gen] == ["walk", "walk", "run", "run", "jump", "jump"]
     assert len(real) == 3  # one held-out example per class (each class has test subjects)
     assert np.array(gen[0]["frames"]).shape == (8, len(NAMES), 3)
+
+
+def test_logged_throughput_counts_steps_actually_run(tmp_path, monkeypatch):
+    """A log line after fewer than --log-every steps must not overstate it/s."""
+    npz = tmp_path / "data.npz"
+    np.savez(npz, **_data())
+    clock = iter(range(1000))
+    monkeypatch.setattr(train.time, "time", lambda: float(next(clock)))  # +1 s per call
+    run = tmp_path / "run"
+    train.main(["--data", str(npz), "--run", str(run), "--steps", "3",
+                *TINY[:-4], "--log-every", "100"])
+    (rec,) = [json.loads(l) for l in (run / "log.jsonl").read_text().splitlines()]
+    assert rec["step"] == 3 and rec["it_s"] == 3.0  # 3 steps in 1 fake second, not 100
