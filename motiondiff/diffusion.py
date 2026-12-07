@@ -35,6 +35,8 @@ class Diffusion:
     @torch.no_grad()
     def sample(self, model, y, shape, guidance: float = 2.5, ddim_steps: int = 50,
                generator: torch.Generator | None = None):
+        if ddim_steps < 1:
+            raise ValueError("ddim_steps must be >= 1")
         dev = y.device
         x = torch.randn(shape, generator=generator, device="cpu").to(dev)
         ts = torch.linspace(self.steps - 1, 0, ddim_steps).round().long().tolist()

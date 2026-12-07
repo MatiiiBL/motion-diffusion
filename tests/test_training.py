@@ -217,3 +217,15 @@ def test_logged_throughput_counts_steps_actually_run(tmp_path, monkeypatch):
                 *TINY[:-4], "--log-every", "100"])
     (rec,) = [json.loads(l) for l in (run / "log.jsonl").read_text().splitlines()]
     assert rec["step"] == 3 and rec["it_s"] == 3.0  # 3 steps in 1 fake second, not 100
+
+
+@pytest.mark.parametrize("args", [["--ddim-steps", "0"], ["--frames", "9"], ["--frames", "-1"]])
+def test_sample_rejects_invalid_lengths(trained, tmp_path, args, capsys):
+    """Previously --ddim-steps 0 returned raw noise and --frames > window crashed in the model."""
+    npz, run = trained
+    with pytest.raises(SystemExit):
+        sample.main(["--ckpt", str(run / "last.pt"), "--device", "cpu",
+                     "--export", str(tmp_path / "m.json"), *args])
+    assert "must be" in capsys.readouterr().err
+    with pytest.raises(ValueError):
+        Diffusion().sample(_ConstX0(torch.zeros(1, 2, 2)), torch.tensor([0]), (1, 2, 2), ddim_steps=0)
