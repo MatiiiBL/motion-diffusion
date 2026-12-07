@@ -149,3 +149,19 @@ def test_prepare_main_offline(fake_cmu, capsys):
     # a window is a contiguous slice: bone lengths stay constant over time
     bone = np.linalg.norm(m[:, :, names.index("lfoot")] - m[:, :, names.index("lfemur")], axis=-1)
     assert np.allclose(bone, 10 * 0.0254 / 0.45, atol=1e-5)
+
+
+def test_canonicalize_uses_hips_not_knees():
+    """Facing must come from the hip joints; the knees (``lfemur`` end points) swing with
+    the stride. Regression: a pelvis already facing +Z mid-stride was rotated 63 degrees."""
+    names = ["root", "lhipjoint", "lfemur", "lfoot", "ltoes", "rhipjoint", "rfemur", "rfoot", "rtoes"]
+    pos = np.zeros((2, len(names), 3))
+    pos[:, :, 1] = 0.5
+    pos[:, [3, 4, 7, 8], 1] = 0.0
+    pos[:, 1] = [0.1, 1.0, 0.0]    # hips level, subject faces +Z already
+    pos[:, 5] = [-0.1, 1.0, 0.0]
+    pos[:, 2] = [0.1, 0.6, 0.2]    # left knee forward
+    pos[:, 6] = [-0.1, 0.6, -0.2]  # right knee back
+    out = prepare.canonicalize(pos, names)
+    across = out[0, 1] - out[0, 5]
+    assert across[0] > 0 and abs(across[2]) < 1e-9
