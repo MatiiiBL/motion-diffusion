@@ -1,6 +1,7 @@
 """Tests for diffusion maths, dataset augmentation, and a tiny CPU train -> resume ->
 sample smoke run on synthetic data (a few seconds, no downloads)."""
 import json
+import shutil
 
 import numpy as np
 import pytest
@@ -50,6 +51,26 @@ def test_ddim_with_oracle_returns_its_prediction():
     out = Diffusion().sample(_ConstX0(x0), torch.tensor([0, 2]), (2, 6, 4), guidance=1.0,
                              ddim_steps=7, generator=torch.Generator().manual_seed(0))
     assert torch.allclose(out, x0.expand(2, 6, 4), atol=1e-5)
+
+
+def test_ddim_update_matches_closed_form():
+    """Check the x_t -> x_{t_prev} step itself, not just the final x0 prediction."""
+    x0 = torch.randn(1, 6, 4)
+    seen = []
+
+    class M(_ConstX0):
+        def forward(self, x, t, y):
+            seen.append((x.clone(), int(t[0])))
+            return self.x0.expand_as(x)
+
+    d = Diffusion()
+    d.sample(M(x0), torch.tensor([0]), (1, 6, 4), 1.0, 3, torch.Generator().manual_seed(1))
+    xT = torch.randn((1, 6, 4), generator=torch.Generator().manual_seed(1))
+    (x_a, t_a), (x_b, t_b), _ = seen
+    assert torch.equal(x_a, xT) and (t_a, t_b) == (999, 500)
+    a, a_prev = d.ac[t_a], d.ac[t_b]
+    eps = (xT - a.sqrt() * x0) / (1 - a).sqrt()
+    assert torch.allclose(x_b, a_prev.sqrt() * x0 + (1 - a_prev).sqrt() * eps, atol=1e-5)
 
 
 def test_ddim_sampling_is_reproducible_with_generator():
@@ -165,8 +186,9 @@ def test_train_writes_checkpoint_and_log(trained):
     assert all(np.isfinite(r["loss"]) for r in log)
 
 
-def test_train_resumes_from_last_checkpoint(trained, capsys):
+def test_train_resumes_from_last_checkpoint(trained, tmp_path, capsys):
     npz, run = trained
+    run = shutil.copytree(run, tmp_path / "run")  # keep the shared fixture at step 3
     before = torch.load(run / "last.pt", weights_only=False)
     train.main(["--data", str(npz), "--run", str(run), "--steps", "5", *TINY])
     assert "resumed from step 3" in capsys.readouterr().out
@@ -193,7 +215,8 @@ def test_sample_eval_and_export(trained, tmp_path):
     sample.main(["--ckpt", str(run / "last.pt"), "--device", "cpu", "--ddim-steps", "3",
                  "--eval", "--n-samples", "8", "--export", str(out), "--export-per-class", "2"])
     ck = torch.load(run / "last.pt", weights_only=False)
-    res = json.loads((run / f"eval_step{ck['step']}.json").read_text())
+    (res_path,) = run.glob(f"eval_step{ck['step']}*.json")
+    res = json.loads(res_path.read_text())
     assert set(res) >= {"generated", "real_test", "real_train_vs_test_fid", "step"}
     assert abs(res["real_test"]["fid"]) < 1e-3
 

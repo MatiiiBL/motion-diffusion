@@ -44,7 +44,7 @@ def _amc(n_frames: int) -> str:
     lines = [":FULLY-SPECIFIED", ":DEGREES"]
     for f in range(n_frames):
         # walk along +X in mocap units, slight leg swing
-        lines += [str(f + 1), f"root {f * 0.1} 20 0 0 0 0"]
+        lines += [str(f + 1), f"root {f * 0.1} 20 0 0 {30 + f * 0.2} 0"]  # turning, never facing +Z
         lines += [f"{name} {10 * np.sin(f / 10) if 'femur' in name else 0}" for name, *_ in BONES]
     return "\n".join(lines) + "\n"
 
@@ -61,7 +61,7 @@ def _write_index(path, rows):
 def test_select_trials_caps_per_class_and_spreads_subjects(tmp_path, monkeypatch):
     rows = [(s, t, "walk", 120, True) for s in (1, 2, 3) for t in range(1, 6)]
     rows += [(9, t, "boxing", 120, True) for t in range(1, 3)]
-    rows += [(9, 10, "jumping jacks, jog", 120, True)]  # ambiguous -> unlabelled
+    rows += [(9, 10, "walk then run", 120, True)]  # matches two classes -> unlabelled
     _write_index(tmp_path / "idx.csv", rows)
     monkeypatch.setattr(prepare, "INDEX", tmp_path / "idx.csv")
 
@@ -143,7 +143,8 @@ def test_prepare_main_offline(fake_cmu, capsys):
     feet = [names.index(n) for n in prepare.FOOT_JOINTS]
     assert np.allclose(m[:, :, feet, 1].min(axis=(1, 2)), 0, atol=1e-5)  # floor at y=0
     assert np.allclose(m[:, 0, 0, [0, 2]], 0, atol=1e-5)  # root starts at the origin
-    # after canonicalisation the subject faces +Z: left hip on +X, hips level in Z
+    # after canonicalisation the subject faces +Z: left side (lfemur, the knee) on +X,
+    # level in Z (both legs swing together in the toy, so knees stand in for hips)
     across = m[:, 0, names.index("lfemur")] - m[:, 0, names.index("rfemur")]
     assert np.all(across[:, 0] > 0) and np.allclose(across[:, 2], 0, atol=1e-5)
     # a window is a contiguous slice: bone lengths stay constant over time
