@@ -106,7 +106,7 @@ Viewer: _link once GitHub Pages is enabled_.
 
 ```bash
 uv venv -p 3.12 && uv pip install -e '.[dev]'
-pytest -q                                                  # 11 unit tests, ~2 s
+pytest -q                                                  # 34 tests, offline, ~10 s on CPU
 
 # tiny smoke run (2 trials per class, ~1 min download, ~1 min train)
 python -m motiondiff.data.prepare --max-per-class 2 --out data/processed/smoke.npz
