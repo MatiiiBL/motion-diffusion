@@ -58,9 +58,18 @@ def evaluate(model, ck, data, dev, n_samples=256, **kw):
     gen = generate(model, ck, labels, real.shape[1], dev, **kw)
     res = {"generated": metrics.evaluate(gen, real, fps, foot, parents),
            "real_test": {k: v for k, v in metrics.evaluate(real, real, fps, foot, parents).items()}}
-    # train-vs-test FID is the "best achievable" reference for this feature space
+    # Floor: real train windows (unseen-subject gap only) drawn with the same label mix and the
+    # same count as the generated set, since FID depends on both.
     tr, _ = subject_split(data["subjects"])
-    res["real_train_vs_test_fid"] = metrics.evaluate(data["motions"][tr], real, fps, foot, parents)["fid"]
+    pick = []
+    for c, n in zip(*np.unique(labels, return_counts=True)):
+        pool = tr[data["labels"][tr] == c]
+        if len(pool):
+            pick += rng.choice(pool, n, replace=len(pool) < n).tolist()
+    res["real_train_vs_test_fid"] = metrics.evaluate(data["motions"][pick], real, fps, foot, parents)["fid"]
+    res["n_generated"] = int(len(labels))
+    res["n_real_test"] = int(len(te))
+    res["test_label_counts"] = {str(data["actions"][c]): int(n) for c, n in zip(*np.unique(labels, return_counts=True))}
     return res
 
 
@@ -108,9 +117,9 @@ def main(argv=None):
     kw = dict(guidance=a.guidance, ddim_steps=a.ddim_steps, seed=a.seed)
     if a.eval:
         res = evaluate(model, ck, data, dev, a.n_samples, **kw)
-        res["step"] = ck["step"]
+        res.update(step=ck["step"], guidance=a.guidance, ddim_steps=a.ddim_steps, seed=a.seed)
         print(json.dumps(res, indent=2))
-        out = Path(a.ckpt).parent / f"eval_step{ck['step']}.json"
+        out = Path(a.ckpt).parent / f"eval_step{ck['step']}_g{a.guidance:g}_s{a.seed}.json"
         out.write_text(json.dumps(res, indent=2))
     if a.export:
         labels = np.repeat(np.arange(len(data["actions"])), a.export_per_class)

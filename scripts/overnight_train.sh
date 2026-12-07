@@ -11,6 +11,7 @@
 #
 # Environment: RUN (main) STOP_BY ("YYYY-MM-DD HH:MM", default next 07:30) STEPS (150000)
 #              DATA MAX_PER_CLASS (120) ONLY_ON ("YYYY-MM-DD": exit unless today is that date)
+#              EVAL_SEEDS ("0 1 2") WAIT_FOR_JOBS (1; 0 = don't wait for other ML jobs, dry runs only)
 set -uo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 cd "$REPO" || exit 1
@@ -55,7 +56,7 @@ mins_left() { echo $(( (DEADLINE - $(date +%s)) / 60 )); }
 say "start: run=$RUN steps=$STEPS stop_by='$STOP_BY' ($(mins_left) min)"
 
 # One heavy job at a time on 16 GB: wait while another overnight ML job is running.
-while pgrep -f "run_sweep.py|lerobot_eval|lerobot-eval|finetune/train|motiondiff.train" >/dev/null; do
+while [ "${WAIT_FOR_JOBS:-1}" != 0 ] && pgrep -f "run_sweep.py|lerobot_eval|lerobot-eval|finetune/train|motiondiff.train" >/dev/null; do
   [ "$(mins_left)" -lt 120 ] && { say "other heavy job still running and <2 h left; giving up for tonight"; exit 3; }
   say "another heavy job is running; waiting 10 min"; sleep 600
 done
@@ -72,10 +73,15 @@ say "training for at most $TRAIN_MIN min"
 nice -n 10 "$PY" -m motiondiff.train --data "$DATA" --run "$RUN_DIR" --steps "$STEPS" --max-minutes "$TRAIN_MIN" >> "$LOG" 2>&1
 rc=$?
 say "train exited with $rc"
-[ "$rc" -ne 0 ] && exit 6
+# Evaluate whatever checkpoint exists, even after a crash, so the night is not wasted.
+[ -f "$RUN_DIR/last.pt" ] || { say "no checkpoint to evaluate"; exit 6; }
 
-say "evaluating and exporting"
-nice -n 10 "$PY" -m motiondiff.sample --ckpt "$RUN_DIR/last.pt" --eval --n-samples 256 >> "$LOG" 2>&1 || say "eval failed"
+say "evaluating (see EVAL_PLAN.md) and exporting"
+for s in ${EVAL_SEEDS:-0 1 2}; do
+  nice -n 10 "$PY" -m motiondiff.sample --ckpt "$RUN_DIR/last.pt" --eval --n-samples 256 --seed "$s" >> "$LOG" 2>&1 || say "eval seed $s failed"
+done
+nice -n 10 "$PY" -m motiondiff.sample --ckpt "$RUN_DIR/last.pt" --eval --n-samples 256 --guidance 1.0 >> "$LOG" 2>&1 || say "eval guidance 1.0 failed"
 nice -n 10 "$PY" -m motiondiff.sample --ckpt "$RUN_DIR/last.pt" --export "$RUN_DIR/motions.json" \
   --export-per-class 3 --real-per-class 1 >> "$LOG" 2>&1 || say "export failed"
+[ "$rc" -ne 0 ] && { say "training had failed (rc=$rc); results above are from the last checkpoint"; exit 6; }
 say "done. Results: $RUN_DIR/eval_step*.json; viewer data: $RUN_DIR/motions.json (copy to web/motions.json)"
