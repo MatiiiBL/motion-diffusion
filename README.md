@@ -22,7 +22,7 @@ evaluate → view in the browser.
 | **CMU MoCap (ASF/AMC)** | short per-trial descriptions | Free, no login. FAQ: *"may be copied, modified, or redistributed without permission"*. Home page: *"you may not resell this data directly, even in converted form"* | **yes** |
 
 KIT-ML and CMU both download without an account, but only CMU states a
-licence, and it would let us redistribute derived data (such as the generated
+licence, and it lets us redistribute (but not resell) derived data (such as the generated
 and reference clips the viewer plays). The trade-off is that it has no
 sentence-level text annotations, so this project uses **action conditioning**:
 `data/cmu_index.csv` (the 2,435 trial descriptions the CMU search page lists, scraped by
@@ -70,7 +70,9 @@ so training uses class-balanced sampling.
 
 ### Evaluation (`python -m motiondiff.sample --eval`)
 
-The split is by **subject**: about 15% of CMU subject numbers are held out. CMU notes that one person can appear under more than one number, and the held-out share varies a lot by class. Samples are
+The split is by **subject**: about 15% of CMU subject
+numbers are held out. CMU notes that one person can appear under more than
+one number, and the held-out share varies a lot by class. Samples are
 generated with the held-out label distribution and compared against held-out
 real clips.
 
@@ -137,11 +139,12 @@ turns any other date into a no-op. Everything is logged to
 `runs/main/motions.json`.
 
 **Estimated time on an M4.** Two short batch-64 dry runs of the overnight
-script trained at about 4–6.5 it/s while the Mac was in use. That puts the
-default 150k steps at about **6.5–10.5 h**. The first run also downloads
+script trained at about 4–7 it/s while the Mac was in use. That puts the
+default 150k steps at about **6–10.5 h**. The first run also downloads
 roughly 500 trials from the CMU server (a dry run fetched about 460 in 10 min),
 rate-limited because CMU asks not to crawl the database. Training gets the
-9.5 h window minus the download and the 25 minutes for evaluation, so on a
+9.5 h window minus the download, any wait for another ML job, and the 25
+minutes kept for evaluation and export, so on a
 slow night the time budget stops it before 150k steps, partway through the
 cosine schedule.
 
@@ -153,8 +156,8 @@ python -m http.server -d web 8123               # open http://localhost:8123
 ```
 
 Generated clips are drawn with blue bones and held-out real clips with green
-bones; the root trajectory is shown in pink. To publish, commit `web/motions.json`
-(the repo has none yet, so the viewer would find no motions), then enable GitHub Pages with
+bones; the root trajectory is shown in pink. To publish, first commit the
+`web/motions.json` copied above (the repo has none yet), then enable GitHub Pages with
 source "GitHub Actions" and run the **Deploy viewer to Pages** workflow
 (manual trigger only). The viewer also lists `web/motions_smoke.json` if you
 generate one locally (see Quick start). That file is git-ignored.
