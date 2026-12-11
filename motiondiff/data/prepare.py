@@ -83,7 +83,15 @@ def fetch(rel: str) -> Path:
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".part")
-        urllib.request.urlretrieve(f"{BASE_URL}/{rel}", tmp)
+        for attempt in range(3):  # a stalled connection must not hang the overnight run
+            try:
+                with urllib.request.urlopen(f"{BASE_URL}/{rel}", timeout=60) as r:
+                    tmp.write_bytes(r.read())
+                break
+            except OSError:
+                if attempt == 2:
+                    raise
+                time.sleep(5 * (attempt + 1))
         tmp.rename(path)
         time.sleep(0.2)  # be polite to the CMU server
     return path
@@ -145,6 +153,8 @@ def main(argv=None):
             labels.append(lab)
             subjects.append(s)
         print(f"[{i + 1}/{len(trials)}] {s:02d}_{t:02d} {ACTION_NAMES[lab]} frames={len(pos)}")
+    if not motions:
+        raise SystemExit("no trials could be loaded (network down?); nothing saved")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(a.out, motions=np.stack(motions), labels=np.array(labels),
                         subjects=np.array(subjects), joint_names=np.array(names),

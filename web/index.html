@@ -30,6 +30,15 @@
   <label>Speed <input id="speed" type="range" min="0.1" max="2" step="0.1" value="1"></label>
   <label>Frame <input id="scrub" type="range" min="0" max="0" value="0"></label>
   <label><input id="trail" type="checkbox" checked style="width:auto"> root trail</label>
+  <label><input id="blind" type="checkbox" checked style="width:auto"> blind mode (hide action names, shuffle order)</label>
+  <button id="reveal" style="margin-top:6px">Reveal this clip's action</button>
+  <div id="revealed" style="margin-top:4px;color:#ffd479;font-size:13px"></div>
+  <label>My guess for this clip <select id="guess">
+    <option value="">(choose)</option><option>walk</option><option>run</option><option>jump</option>
+    <option>dance</option><option>box</option><option>basketball</option><option value="sit_stand">sit / stand</option>
+    <option value="?">can't tell</option></select></label>
+  <button id="results" style="margin-top:6px">Show results</button>
+  <pre id="resout" style="white-space:pre-wrap;font-size:12px;color:#cfe"></pre>
   <div id="info"></div>
 </div>
 <script type="module">
@@ -56,6 +65,15 @@ scene.add(grid);
 const jointMat = new THREE.MeshStandardMaterial({ color: 0xffb347 });
 const boneMat = new THREE.LineBasicMaterial({ color: 0x7fd3ff });
 const realBoneMat = new THREE.LineBasicMaterial({ color: 0x9be89b });
+let order = [], blind = true;
+const guesses = JSON.parse(localStorage.getItem("md_guesses") || "{}");
+function clipKey() { return clip ? data.motions.indexOf(clip) : -1; }
+function shuffle(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fillClips() {
+  order = blind ? shuffle(data.motions.length) : [...data.motions.keys()];
+  $("clip").innerHTML = order.map((mi, k) => blind ? `<option value="${k}">Clip ${k + 1}</option>`
+    : `<option value="${k}">${mi}: ${data.motions[mi].action} (${data.motions[mi].source || "generated"})</option>`).join("");
+}
 let data = null, clip = null, joints = [], bones = null, trail = null;
 let frame = 0, playing = true, last = performance.now();
 const $ = (id) => document.getElementById(id);
@@ -67,7 +85,9 @@ function clearSkeleton() {
 
 function buildClip(i) {
   clearSkeleton();
-  clip = data.motions[i];
+  clip = data.motions[order.length ? order[i] : i];
+  if ($("revealed")) $("revealed").textContent = "";
+  if ($("guess")) $("guess").value = guesses[clipKey()] || "";
   const J = data.parents.length;
   const geo = new THREE.SphereGeometry(0.025, 10, 8);
   for (let j = 0; j < J; j++) { const m = new THREE.Mesh(geo, jointMat); scene.add(m); joints.push(m); }
@@ -82,7 +102,8 @@ function buildClip(i) {
   scene.add(trail);
   frame = 0;
   $("scrub").max = clip.frames.length - 1;
-  $("info").textContent = `${clip.action} · ${clip.source} · ${clip.frames.length} frames @ ${data.fps} fps`;
+  $("info").textContent = blind ? `Clip ${i + 1} of ${data.motions.length} · ${clip.frames.length} frames @ ${data.fps} fps`
+    : `${clip.action} · ${clip.source} · ${clip.frames.length} frames @ ${data.fps} fps`;
 }
 
 function pose(f) {
@@ -98,7 +119,7 @@ async function loadFile(name) {
   const res = await fetch(name);
   if (!res.ok) { $("info").textContent = `could not load ${name}`; return; }
   data = await res.json();
-  $("clip").innerHTML = data.motions.map((m, i) => `<option value="${i}">${i}: ${m.action} (${m.source || "generated"})</option>`).join("");
+  fillClips();
   buildClip(0);
 }
 
@@ -111,6 +132,25 @@ async function init() {
 
 $("file").onchange = (e) => loadFile(e.target.value);
 $("clip").onchange = (e) => buildClip(+e.target.value);
+$("guess").onchange = (e) => { if (!clip) return; guesses[clipKey()] = e.target.value; localStorage.setItem("md_guesses", JSON.stringify(guesses)); };
+$("results").onclick = () => {
+  const acts = {}; let done = 0, total = 0;
+  data.motions.forEach((m, i) => {
+    if ((m.source || "generated") !== "generated") return;
+    total++; const a = acts[m.action] = acts[m.action] || { right: 0, n: 0, wrong: [] };
+    a.n++; const g = guesses[i]; if (g) done++;
+    if (g === m.action) a.right++; else if (g) a.wrong.push(g);
+  });
+  let pass = 0, lines = [];
+  for (const [k, a] of Object.entries(acts)) {
+    const ok = a.right * 2 > a.n; if (ok) pass++;
+    lines.push(`${ok ? "PASS" : "fail"}  ${k}: ${a.right}/${a.n}` + (a.wrong.length ? `  (you said: ${a.wrong.join(", ")})` : ""));
+  }
+  $("resout").textContent = `Generated clips guessed: ${done}/${total}\n` + lines.join("\n") +
+    `\n\nRecognisable actions: ${pass}/${Object.keys(acts).length} (need 5)`;
+};
+$("blind").onchange = (e) => { blind = e.target.checked; fillClips(); buildClip(0); };
+$("reveal").onclick = () => { if (clip) $("revealed").textContent = `${clip.action} (${clip.source || "generated"})`; };
 $("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; };
 $("prev").onclick = () => { const s = $("clip"); s.value = Math.max(0, +s.value - 1); buildClip(+s.value); };
 $("next").onclick = () => { const s = $("clip"); s.value = Math.min(data.motions.length - 1, +s.value + 1); buildClip(+s.value); };
