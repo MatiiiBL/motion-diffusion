@@ -9,8 +9,9 @@ It runs end to end on a MacBook (PyTorch + Apple MPS): parse raw mocap → train
 a 3.4M-parameter transformer denoiser → sample with classifier-free guidance →
 evaluate → view in the browser.
 
-> Status: pipeline built and smoke-tested; **the full training run has not
-> happened yet**. The results section below has empty slots for its numbers.
+> Status: full training run done (night of Dec 9, 2026: 150k steps). All
+> pre-registered criteria in [EVAL_PLAN.md](EVAL_PLAN.md) pass; the no-foot-loss
+> ablation has not been run yet.
 
 ## Why CMU MoCap (dataset and license choice)
 
@@ -83,17 +84,21 @@ real clips.
 
 ## Results
 
-_To be filled after the overnight run (`runs/main/eval_step*_g*_s*.json`); success criteria are fixed in advance in [EVAL_PLAN.md](EVAL_PLAN.md)._
+Step 150k, 256 generated windows, DDIM 50 steps. Guidance 2.5 is the mean of seeds 0-2; guidance 1.0 is seed 0 only. Files: `runs/main/eval_step150000_g*_s*.json`. Success criteria were fixed in advance in [EVAL_PLAN.md](EVAL_PLAN.md). FID uses a hand-crafted descriptor and is **not comparable to published FIDs**.
 
 | | FID ↓ | diversity → | foot skating (m/s) ↓ | jitter (m/s²) | bone-length std (m) ↓ |
 |---|---|---|---|---|---|
-| real held-out | 0 | _ | _ | _ | ~0 |
-| real train vs test | _ | – | – | – | – |
-| ours, guidance 2.5 | _ | _ | _ | _ | _ |
-| ours, no foot loss (ablation) | _ | _ | _ | _ | _ |
-| ours, guidance 1.0 (ablation) | _ | _ | _ | _ | _ |
+| real held-out | 0 | 12.75 | 0.135 | 5.07 | ~0 |
+| real train vs test | 36.68 | – | – | – | – |
+| ours, guidance 2.5 | 30.05 | 12.09 | 0.242 | 4.01 | 0.004 |
+| ours, no foot loss (ablation) | not run | | | | |
+| ours, guidance 1.0 (ablation) | 32.30 | 10.92 | 0.221 | 2.94 | 0.003 |
 
-Training time on an M4 (16 GB): _ h for _ steps.
+Training time on an M4 (16 GB): 3.8 h for 150k steps.
+
+Caveats: generated FID is below the real train-vs-test floor, which this small descriptor allows but which should be checked for memorisation (nearest-neighbour search against training windows). Foot skating passes but sits near its 2x limit. The guidance gain (2.25 FID) rests on one guidance-1.0 seed.
+
+Qualitative check (criterion 6, Dec 10 2026, Matías, blind mode in the viewer): **7/7 actions recognisable**. One generated jump clip was unclear; the other two jump clips read correctly, so jump passes. Basketball was judged against the real held-out basketball clip, since the judge did not know the gestures.
 
 Viewer: _link once GitHub Pages is enabled_.
 
