@@ -109,11 +109,16 @@ def main(argv=None):
     ap.add_argument("--export")
     ap.add_argument("--export-per-class", type=int, default=3)
     ap.add_argument("--real-per-class", type=int, default=1)
-    ap.add_argument("--frames", type=int, default=0, help="0 = training window length")
+    ap.add_argument("--frames", type=int, default=0, help="0 = training window length (the maximum)")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
+    if a.ddim_steps < 1:
+        ap.error("--ddim-steps must be >= 1")
     dev = pick_device(a.device)
     model, ck, data = load_model(a.ckpt, dev)
+    max_frames = data["motions"].shape[1]  # positional table covers the training window only
+    if not 0 <= a.frames <= max_frames:
+        ap.error(f"--frames must be between 1 and {max_frames} (0 = {max_frames})")
     kw = dict(guidance=a.guidance, ddim_steps=a.ddim_steps, seed=a.seed)
     if a.eval:
         res = evaluate(model, ck, data, dev, a.n_samples, **kw)

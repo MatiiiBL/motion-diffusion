@@ -44,6 +44,13 @@ def geometric_losses(pred, target, mean, std, foot_idx):
     return vel_loss, foot_loss
 
 
+def lr_scale(step: int, total: int, warmup: int = 1000) -> float:
+    """Linear warmup then cosine decay. Warmup is capped at 10% of the run so short
+    runs still reach the configured learning rate."""
+    warmup = max(1, min(warmup, total // 10))
+    return min(1.0, (step + 1) / warmup) * 0.5 * (1 + math.cos(math.pi * min(step, total) / total))
+
+
 def build(cfg: dict, data: dict):
     feat_dim = data["motions"].shape[2] * 3
     return MotionDenoiser(feat_dim, len(data["actions"]), max_len=data["motions"].shape[1],
@@ -114,12 +121,10 @@ def main(argv=None):
     loader = batches()
     diff = Diffusion()
     mean, std = ds.mean.to(dev), ds.std.to(dev)
-    warmup = 1000
-    sched = lambda s: min(1.0, (s + 1) / warmup) * 0.5 * (1 + math.cos(math.pi * min(s, a.steps) / a.steps))
     print(f"device={dev} train_windows={len(ds)} test_windows={len(te_idx)} "
           f"params={sum(p.numel() for p in model.parameters()) / 1e6:.2f}M")
     log = open(run / "log.jsonl", "a")
-    t0 = time.time(); last = t0
+    t0 = time.time(); last, last_step = t0, step
     model.train()
     while step < a.steps:
         x0, y = next(loader)
@@ -132,7 +137,7 @@ def main(argv=None):
         vel, foot = geometric_losses(pred, x0, mean, std, foot_idx)
         loss = rec + a.w_vel * vel + a.w_foot * foot
         for g in opt.param_groups:
-            g["lr"] = a.lr * sched(step)
+            g["lr"] = a.lr * lr_scale(step, a.steps)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -141,8 +146,8 @@ def main(argv=None):
         if step % a.log_every == 0 or step == a.steps:
             now = time.time()
             rec_ = dict(step=step, loss=loss.item(), rec=rec.item(), vel=vel.item(), foot=foot.item(),
-                        lr=opt.param_groups[0]["lr"], it_s=a.log_every / (now - last))
-            last = now
+                        lr=opt.param_groups[0]["lr"], it_s=(step - last_step) / (now - last))
+            last, last_step = now, step
             print(json.dumps(rec_)); log.write(json.dumps(rec_) + "\n"); log.flush()
         out_of_time = a.max_minutes and (time.time() - t0) / 60 > a.max_minutes
         if step % a.save_every == 0 or step == a.steps or out_of_time:

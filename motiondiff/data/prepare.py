@@ -103,7 +103,10 @@ def canonicalize(pos: np.ndarray, names: list[str]) -> np.ndarray:
     feet = [names.index(n) for n in FOOT_JOINTS]
     pos[..., 1] -= pos[:, feet, 1].min()
     pos[..., [0, 2]] -= pos[0, 0, [0, 2]]
-    l, r = pos[0, names.index("lfemur")], pos[0, names.index("rfemur")]
+    # ASF joint positions are bone *end* points: "lfemur" is the knee, "lhipjoint" the hip.
+    # Using knees would tie the facing estimate to the stride phase.
+    hips = ("lhipjoint", "rhipjoint") if "lhipjoint" in names else ("lfemur", "rfemur")
+    l, r = pos[0, names.index(hips[0])], pos[0, names.index(hips[1])]
     across = l - r  # points to the subject's left
     fwd = np.array([-across[2], 0.0, across[0]])  # up x across
     ang = np.arctan2(fwd[0], fwd[2])  # rotate fwd onto +Z

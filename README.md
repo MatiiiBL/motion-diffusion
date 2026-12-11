@@ -1,12 +1,14 @@
 # motion-diffusion
 
+[![tests](https://github.com/MatiiiBL/motion-diffusion/actions/workflows/tests.yml/badge.svg)](https://github.com/MatiiiBL/motion-diffusion/actions/workflows/tests.yml)
+
 A compact **action-conditioned human motion diffusion model** (in the spirit of
 [MDM, Tevet et al. 2023](https://guytevet.github.io/mdm-page/)) trained on the
 **CMU Graphics Lab Motion Capture Database**, with a static **three.js viewer**
 that plays generated motions on a skeleton and can be hosted on GitHub Pages.
 
 It runs end to end on a MacBook (PyTorch + Apple MPS): parse raw mocap → train
-a 3.4M-parameter transformer denoiser → sample with classifier-free guidance →
+a 3.35M-parameter transformer denoiser → sample with classifier-free guidance →
 evaluate → view in the browser.
 
 > Status: full training run done (night of Dec 9, 2026: 150k steps). All
@@ -17,16 +19,17 @@ evaluate → view in the browser.
 
 | Option | Text labels | Licence / access | Used? |
 |---|---|---|---|
-| HumanML3D, KIT-ML derivatives built on AMASS | yes | Needs an AMASS account and per-sub-dataset licences; no redistribution | no |
+| HumanML3D (built on AMASS) | yes | Needs an AMASS account and per-sub-dataset licences; no redistribution | no |
+| KIT-ML (KIT and CMU mocap) | yes | Free, no login; no licence stated | no |
 | AMASS directly | no | Login + non-commercial research licence | no |
-| **CMU MoCap (ASF/AMC)** | short per-trial descriptions | Free, no login. FAQ: *"may be copied, modified, or redistributed without permission"* | **yes** |
+| **CMU MoCap (ASF/AMC)** | short per-trial descriptions | Free, no login. FAQ: *"may be copied, modified, or redistributed without permission"*. Home page: *"you may not resell this data directly, even in converted form"* | **yes** |
 
-CMU is the only one of these you can download legally without an account, and
-its licence also lets us redistribute derived data (such as the generated and
-reference clips in `web/`). The trade-off is that it has no
+KIT-ML and CMU both download without an account, but only CMU states a
+licence, and it lets us redistribute (but not resell) derived data (such as the generated
+and reference clips the viewer plays). The trade-off is that it has no
 sentence-level text annotations, so this project uses **action conditioning**:
-`data/cmu_index.csv` (all 2,435 trial descriptions, scraped from the CMU
-search page by `motiondiff/data/build_index.py`) is mapped to 7 actions with
+`data/cmu_index.csv` (the 2,435 trial descriptions the CMU search page lists, scraped by
+`motiondiff/data/build_index.py`; the home page quotes 2,605 trials) is mapped to 7 actions with
 keyword rules (`motiondiff/data/prepare.py`). A trial is kept only if exactly
 one action matches, so mixed trials are dropped:
 
@@ -47,10 +50,10 @@ so training uses class-balanced sampling.
 
 - **Parsing.** A small ASF/AMC parser and forward-kinematics module
   (`motiondiff/data/asfamc.py`, unit-tested) turns each trial into joint positions in metres,
-  with Y up. Fingers and thumbs are dropped, leaving **25 joints**.
+  with Y up. Hands, fingers and thumbs are dropped, leaving **25 joints**.
 - **Clips.** Motions are resampled to 20 fps and cut into **3 s windows**
   (60 frames, 0.5 s stride). Each window is canonicalised: the floor sits at
-  y=0, the root starts at the origin, and the body faces +Z at frame 0.
+  y=0, the root starts at x=z=0, and the body faces +Z at frame 0.
 - **Representation.** Each frame stores the absolute root position plus every
   other joint relative to the root (75 dims), z-normalised. Training adds
   left/right mirroring.
@@ -64,19 +67,21 @@ so training uses class-balanced sampling.
 - **Losses.** MSE on x₀, plus MDM's geometric losses: a joint-velocity loss
   and a **foot-contact loss** that penalises foot velocity on frames where
   the ground-truth foot is planted.
-- **Training.** AdamW, lr 2e-4, 1k-step warm-up then cosine decay, EMA weights
+- **Training.** AdamW, lr 2e-4, 1k-step warm-up (capped at 10% of `--steps` for short runs) then cosine decay, EMA weights
   (0.999), batch 64. Checkpoints are written atomically and the run resumes
   automatically.
 
 ### Evaluation (`python -m motiondiff.sample --eval`)
 
-The split is by **subject**: about 15% of people are held out. Samples are
+The split is by **subject**: about 15% of CMU subject
+numbers are held out. CMU notes that one person can appear under more than
+one number, and the held-out share varies a lot by class. Samples are
 generated with the held-out label distribution and compared against held-out
 real clips.
 
 | metric | meaning |
 |---|---|
-| FID (hand-crafted) | Fréchet distance between z-scored motion descriptors (per-joint speed mean/std, joint heights, joint spread, root height/speed). **Not comparable to published FIDs**, which use a learned motion encoder; use it to compare checkpoints and ablations. The train-vs-test real-data FID is reported as the floor for this feature space. |
+| FID (hand-crafted) | Fréchet distance between z-scored motion descriptors (per-joint speed mean/std, joint heights relative to the root, joint spread, root height/speed). **Not comparable to published FIDs**, which use a learned motion encoder; use it to compare checkpoints and ablations. The train-vs-test real-data FID is reported as a reference, not a lower bound: it shifts with the label mix and the number of clips, and a 40-step dry run already scored below it (625 vs 903; measured before the warm-up and hip-facing fixes, so not reproducible on current code). |
 | diversity | mean descriptor distance between random sample pairs (should match real) |
 | foot skating | mean horizontal foot speed (m/s) while the foot is < 5 cm above the floor |
 | jitter | mean joint acceleration (m/s²) |
@@ -96,6 +101,8 @@ Step 150k, 256 generated windows, DDIM 50 steps. Guidance 2.5 is the mean of see
 
 Training time on an M4 (16 GB): 3.8 h for 150k steps.
 
+Code version: this run was trained on the `MatiiiBL/motion-diffusion-mvp` branch before PR #1 was merged into it, so it predates the hip-based facing fix in canonicalisation, the 10% warm-up cap and the sampler input checks. A re-run on the merged code should confirm the numbers.
+
 Caveats: generated FID is below the real train-vs-test floor, which this small descriptor allows but which should be checked for memorisation (nearest-neighbour search against training windows). Foot skating passes but sits near its 2x limit. The guidance gain (2.25 FID) rests on one guidance-1.0 seed.
 
 Qualitative check (criterion 6, Dec 10 2026, Matías, blind mode in the viewer): **7/7 actions recognisable**. One generated jump clip was unclear; the other two jump clips read correctly, so jump passes. Basketball was judged against the real held-out basketball clip, since the judge did not know the gestures.
@@ -106,7 +113,7 @@ Viewer: _link once GitHub Pages is enabled_.
 
 ```bash
 uv venv -p 3.12 && uv pip install -e '.[dev]'
-pytest -q                                                  # 11 unit tests, ~2 s
+pytest -q                                                  # 35 tests, offline, ~10 s on CPU
 
 # tiny smoke run (2 trials per class, ~1 min download, ~1 min train)
 python -m motiondiff.data.prepare --max-per-class 2 --out data/processed/smoke.npz
@@ -136,17 +143,19 @@ minutes, then checkpoints and exits, leaving time for evaluation and export.
 If another heavy ML job is running (for example a vla-atlas sweep), the
 script waits in 10-minute steps. It gives up for the night if less than 2 h
 would be left. The calendar entry repeats every year, but `ONLY_ON=2026-12-09`
-turns any other date into a no-op. Evaluation runs sampling seeds 0–2 at guidance 2.5 plus guidance 1.0, even if training crashes. Everything is logged to
+turns any other date into a no-op. Everything is logged to
 `runs/main/overnight.log`, and results go to `runs/main/eval_step*.json` and
 `runs/main/motions.json`.
 
-**Estimated time on an M4.** The smoke benchmark ran at about 11 it/s at
-batch 64 under `nice -n 19` while the Mac was in use. That puts 150k steps
-at about **3.5–4 h**. Add about **40 min** for the first run's download of
-roughly 500 trials from the CMU server, which is rate-limited to be polite.
-Total: about **4.5 h**, well within the 9.5 h window. The default 150k steps
-finishes the cosine schedule early; to use the rest of the night, raise
-`STEPS` in the plist.
+**Estimated time on an M4.** Two short batch-64 dry runs of the overnight
+script trained at about 4–7 it/s while the Mac was in use. That puts the
+default 150k steps at about **6–10.5 h**. The first run also downloads
+roughly 500 trials from the CMU server (a dry run fetched about 460 in 10 min),
+rate-limited because CMU asks not to crawl the database. Training gets the
+9.5 h window minus the download, any wait for another ML job, and the 25
+minutes kept for evaluation and export, so on a
+slow night the time budget stops it before 150k steps, partway through the
+cosine schedule.
 
 ### Viewer
 
@@ -156,7 +165,8 @@ python -m http.server -d web 8123               # open http://localhost:8123
 ```
 
 Generated clips are drawn with blue bones and held-out real clips with green
-bones; the root trajectory is shown in pink. To publish, enable GitHub Pages with
+bones; the root trajectory is shown in pink. To publish, first commit the
+`web/motions.json` copied above (the repo has none yet), then enable GitHub Pages with
 source "GitHub Actions" and run the **Deploy viewer to Pages** workflow
 (manual trigger only). The viewer also lists `web/motions_smoke.json` if you
 generate one locally (see Quick start). That file is git-ignored.
